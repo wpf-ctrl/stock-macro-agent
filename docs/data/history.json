@@ -1,5 +1,212 @@
 [
   {
+    "id": "20261228_183246",
+    "mode": "afternoon_ashare",
+    "generated_at": "2026-12-28 18:32:46 BJT",
+    "news_count": 68,
+    "analysis": {
+      "report_title": "芯片法案自动生效 科技分化自主可控提速",
+      "has_alert": true,
+      "market_temperature": "震荡分化",
+      "core_conclusion": "28日A股缩量震荡，沪指微跌0.11%报3553.67点，科创50大跌1.83%，两市成交1.13万亿元。海外方面，特朗普允许针对华芯片出口限制法案10天内自动生效，叠加新加坡查处1.62亿美元英伟达服务器转口案，严密封堵灰色渠道，导致科技板块情绪承压。宏观层面，10年美债收益率维持在5.03%高位，美联储遭特朗普炮轰。短期市场风险偏好受地缘及限制法案压制，中长期国产算力与半导体设备自主可控逻辑被彻底激活。",
+      "signals": [
+        {
+          "event_summary": "特朗普允许新芯片出口管制法案无签署生效",
+          "event_details": "特朗普明确表示将允许针对中国收紧芯片出口限制的法案在收到后10天内不签署也不否决，使其自动成为法律。此前其曾警告该法案可能引发地缘风险，这一法案的自动生效标志着美国对华高端芯片及半导体设备出口监管政策进一步法制化与硬性化。",
+          "sentiment": "🟡 中性分化",
+          "impact_level": "S",
+          "transmission_logic": "短期压制费城半导体指数及A股科创50（今日跌1.83%）等科技板块的估值与全球供应链情绪。但中长期将彻底倒逼国内算力链与半导体设备加速自主可控，利空海外算力代理与转口贸易商，利好国内自主可控芯片、半导体设备及国产算力集群厂商。",
+          "affected_sectors": {
+            "us": [
+              "半导体",
+              "AI芯片"
+            ],
+            "a_share": [
+              "半导体设备",
+              "国产算力",
+              "芯片封测"
+            ]
+          },
+          "source_name": "CNBC Top News",
+          "source_url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+        },
+        {
+          "event_summary": "新加坡起诉Megaspeed涉1.62亿美元英伟达服务器案",
+          "event_details": "新加坡检方对英伟达此前客户Megaspeed提起刑事诉讼，指控其涉嫌非法转运576台搭载英伟达芯片的AI服务器，涉及金额高达1.6184亿美元（约合1.62亿美元）。检方认定上述设备及资金为犯罪所得，显示出海外对规避出口限制转口贸易的审查全面升级。",
+          "sentiment": "🟢 利空",
+          "impact_level": "A",
+          "transmission_logic": "该事件标志着海外灰色渠道获取英伟达高端算力芯片的监管漏洞被精准封堵。短期对依赖海外算力租赁的AI大模型初创企业形成算力供给紧缩压制；中长期将倒逼国内AI厂商放弃对海外芯片的侥幸心理，全面转向使用国产AI芯片与算力基础设施。",
+          "affected_sectors": {
+            "us": [
+              "AI算力",
+              "服务器"
+            ],
+            "a_share": [
+              "AI大模型",
+              "国产算力集群"
+            ]
+          },
+          "source_name": "CNBC Tech",
+          "source_url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html"
+        },
+        {
+          "event_summary": "特朗普证实美军对古巴发动精密军事打击",
+          "event_details": "特朗普公开证实，美军针对古巴哈瓦那的一处军事设施实施了“精准军事打击”，理由是该设施被用于制造威胁美国的攻击型无人机，并警告若古巴采取进一步攻击行动将面临更严厉报复。",
+          "sentiment": "🟢 利空",
+          "impact_level": "A",
+          "transmission_logic": "地缘政治冲突升级刺激避险情绪上升，导致美股期货与加密货币偏好承压（BTC跌2.07%至48218美元）。地缘动荡推高避险资产情绪，压制全球风险资产估值，对A股高估值成长板块构成短期资金外流压力，但军工与黄金避险板块获得阶段性资金关注。",
+          "affected_sectors": {
+            "us": [
+              "加密货币",
+              "国防军工"
+            ],
+            "a_share": [
+              "国防军工",
+              "黄金贵金属"
+            ]
+          },
+          "source_name": "CNBC Top News",
+          "source_url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html"
+        },
+        {
+          "event_summary": "特朗普抨击美联储为最危险敌人要求降息",
+          "event_details": "特朗普公开表态指责“美联储而非其他国家才是美国最大、最危险的敌人”，强烈要求美联储大幅降息。当前10年期美债收益率维持在5.03%的高位，美元指数升至106.34，高利率环境下美国财政赤字与债务成本压力加剧。",
+          "sentiment": "🟡 中性分化",
+          "impact_level": "A",
+          "transmission_logic": "特朗普强行干预货币政策引发市场对美联储独立性及未来通胀反弹的担忧，10年美债收益率停留在5.03%居高不下，限制了全球宏观流动性放松空间。对美股价值股构成相对支撑，但对高估值科技股及新兴市场本币汇率带来持续的折现率压制。",
+          "affected_sectors": {
+            "us": [
+              "银行",
+              "高股息资产"
+            ],
+            "a_share": [
+              "高股息红利",
+              "外资重仓股"
+            ]
+          },
+          "source_name": "CNBC Top News",
+          "source_url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"
+        }
+      ],
+      "strategy_outlook": "今日A股呈现缩量震荡分化格局，沪深两市成交额维持在1.13万亿左右，科创50指数大跌1.83%主因海外芯片出口管制法案落地及灰色供应链受阻压制科技情绪。次日策略上，建议保持中性仓位（5-6成），防守端关注高股息红利与军工避险板块，进攻端切勿盲目追高海外算力链，应聚焦受益于自主可控加速的国产半导体设备、高端芯片及信创板块。密切关注美债收益率5.0%关口的争夺及汇率变动。"
+    },
+    "us_market": [
+      {
+        "symbol": "^IXIC",
+        "name": "纳斯达克综合",
+        "price": 25187.15,
+        "change_pct": 0.63
+      },
+      {
+        "symbol": "^GSPC",
+        "name": "标普500",
+        "price": 7430.93,
+        "change_pct": 0.71
+      },
+      {
+        "symbol": "^DJI",
+        "name": "道琼斯",
+        "price": 50539.15,
+        "change_pct": 0.86
+      },
+      {
+        "symbol": "^SOX",
+        "name": "费城半导体指数",
+        "price": 9743.25,
+        "change_pct": -0.9
+      },
+      {
+        "symbol": "NVDA",
+        "name": "英伟达 (AI算力锚)",
+        "price": 141.83,
+        "change_pct": 0.72
+      },
+      {
+        "symbol": "MU",
+        "name": "美光科技 (存储芯片)",
+        "price": 760.19,
+        "change_pct": -1.41
+      },
+      {
+        "symbol": "TSM",
+        "name": "台积电 (晶圆代工)",
+        "price": 348.11,
+        "change_pct": -0.5
+      },
+      {
+        "symbol": "AAPL",
+        "name": "苹果",
+        "price": 345.67,
+        "change_pct": 0.95
+      },
+      {
+        "symbol": "MSFT",
+        "name": "微软",
+        "price": 466.63,
+        "change_pct": 1.4
+      },
+      {
+        "symbol": "BTC-USD",
+        "name": "比特币 (风险偏好锚)",
+        "price": 48218.77,
+        "change_pct": -2.07
+      },
+      {
+        "symbol": "^TNX",
+        "name": "10年期美债收益率",
+        "price": 5.03,
+        "change_pct": 0.0
+      },
+      {
+        "symbol": "DX-Y.NYB",
+        "name": "美元指数 (DXY)",
+        "price": 106.34,
+        "change_pct": 0.26
+      }
+    ],
+    "ashare_market": {
+      "indices": [
+        {
+          "code": "000001",
+          "name": "上证指数",
+          "price": 3553.67,
+          "change_pct": -0.11,
+          "amount_yi": 5205.3
+        },
+        {
+          "code": "399001",
+          "name": "深证成指",
+          "price": 10274.88,
+          "change_pct": -0.34,
+          "amount_yi": 6140.8
+        },
+        {
+          "code": "399006",
+          "name": "创业板指",
+          "price": 2194.4,
+          "change_pct": 0.23,
+          "amount_yi": 2758.2
+        },
+        {
+          "code": "000688",
+          "name": "科创50",
+          "price": 1212.07,
+          "change_pct": -1.83,
+          "amount_yi": 611.3
+        },
+        {
+          "code": "000300",
+          "name": "沪深300",
+          "price": 3899.96,
+          "change_pct": -0.07,
+          "amount_yi": 3083.4
+        }
+      ],
+      "top_sectors": [],
+      "bottom_sectors": []
+    }
+  },
+  {
     "id": "20261228_181706",
     "mode": "afternoon_ashare",
     "generated_at": "2026-12-28 18:17:06 BJT",
