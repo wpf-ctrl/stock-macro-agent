@@ -1,5 +1,218 @@
 [
   {
+    "id": "20261228_184532",
+    "mode": "afternoon_ashare",
+    "generated_at": "2026-12-28 18:45:32 BJT",
+    "news_count": 66,
+    "analysis": {
+      "report_title": "A股窄幅震荡分化，特朗普改口引爆半导体博弈",
+      "has_alert": true,
+      "market_temperature": "震荡分化",
+      "core_conclusion": "今日A股全天维持窄幅震荡，上证指数微跌0.11%，科创50跌幅达1.83%显现算力与半导体抛压；深成指与创业板指微幅波动。宏观及产业层面：海外特朗普表态称将让芯片出口管制法案不经其签字而自动成为法律，并警告共和党相关法案或推向三战，同时指责美联储为美国最大危险敌人并施压降息；新加坡正式起诉涉嫌非法转移1.62亿美元英伟达AI服务器的Megaspeed。国内方面，中国气象局宣布自2027年4月1日起全面应用气象数据身份标识。今日盘面核心矛盾在于地缘政治对硬科技出口压制的交织，以及美联储降息博弈加剧全球风险资产波动。",
+      "signals": [
+        {
+          "event_summary": "特朗普警告芯片出口法案并称其自动生效",
+          "event_details": "美国总统特朗普向国会共和党人发出警告称，收紧对华芯片出口控制的法案可能会导致第三次世界大战，并表示他将让该出口管制法案在不经其签字的情况下在10天内自动成为法律。此前市场担忧更严厉制裁，该表态引发全球半导体供应链对地缘政策走向的高度关注。",
+          "sentiment": "🟢 利空",
+          "impact_level": "S",
+          "transmission_logic": "短期来看，美国对华芯片出口法案自动生效将进一步堵死高端算力芯片的合规出海通道，对全球半导体设备与代工巨头形成估值情绪压制。中长期看，倒逼国内半导体产业链（光刻机、先进封装及核心零部件）加速实现完全自主可控，国产替代逻辑持续深化。",
+          "affected_sectors": {
+            "us": [
+              "半导体设备",
+              "AI算力"
+            ],
+            "a_share": [
+              "半导体设备",
+              "国产芯片",
+              "光刻机"
+            ]
+          },
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/27/trump-chip-export-control-bill/"
+        },
+        {
+          "event_summary": "新加坡起诉涉案企业追查1.62亿美元AI服务器",
+          "event_details": "新加坡检察机关正式起诉前英伟达客户Megaspeed，指控其串谋非法转移576台英伟达AI服务器，涉案金额高达1.6184亿美元，并指控这些服务器涉及犯罪所得。此案凸显全球针对高端AI算力芯片转口贸易与合规监管的打击力度正在显著升级。",
+          "sentiment": "🟢 利空",
+          "impact_level": "A",
+          "transmission_logic": "短期内跨国合规审查趋严将对全球AI算力产业链的灰色转口贸易形成强力打击，并可能压制海外算力硬件的流通溢价。中长期看，算力供应链管理合规化将推动算力成本上升，促使算力需求向正规化、本土化方向集中，利好合规龙头并对非正规渠道产生出清效应。",
+          "affected_sectors": {
+            "us": [
+              "英伟达",
+              "AI服务器"
+            ],
+            "a_share": [
+              "算力租赁",
+              "服务器"
+            ]
+          },
+          "source_name": "CNBC Tech",
+          "source_url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html"
+        },
+        {
+          "event_summary": "气象局定于2027年4月全面应用数据身份标识",
+          "event_details": "中国气象局宣布，自2027年4月1日起，全面应用气象数据身份标识。从事气象数据处理活动的行业机构和社会各类主体在获取气象数据时，必须要求气象数据提供者附带身份标识，以确保数据质量可靠、来源合规、权属清晰，保障气象数据安全服务千行百业。",
+          "sentiment": "🔴 利好",
+          "impact_level": "A",
+          "transmission_logic": "短期政策文件的发布明确了气象大数据合规交易与确权的刚性时间节点，利好数据要素基础设施建设。中长期来看，数据身份标识的全面推行将加速气象及相关公共数据的合规流通与商业化变现，直接利好数据确权、数据要素及气象信息化服务商。",
+          "affected_sectors": {
+            "us": [],
+            "a_share": [
+              "数据要素",
+              "数字经济",
+              "气象信息化"
+            ]
+          },
+          "source_name": "华尔街见闻7x24",
+          "source_url": "https://wallstreetcn.com/livenews/3221765"
+        },
+        {
+          "event_summary": "特朗普炮轰美联储为美国最大最危险敌人",
+          "event_details": "美国总统特朗普公开将美联储称为美国“最大、最危险的敌人”，并再次强烈呼吁降低利率，指责当前的高利率政策与过度债务负担加剧了宏观经济风险。该言论加剧了市场对美联储货币政策独立性及未来降息路径的激烈博弈。",
+          "sentiment": "🟡 中性分化",
+          "impact_level": "S",
+          "transmission_logic": "短期政治施压与宏观流动性预期的交织将推升美债收益率与美元指数的波动率，对全球风险资产（如BTC与高估值科技股）形成扰动。中长期看，若降息预期最终兑现，将改善全球流动性边际，利好黄金、大宗商品及成长股估值修复。",
+          "affected_sectors": {
+            "us": [
+              "美元指数",
+              "美债",
+              "黄金"
+            ],
+            "a_share": [
+              "黄金概念",
+              "宏观金融",
+              "外资重仓股"
+            ]
+          },
+          "source_name": "CNBC Top News",
+          "source_url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"
+        }
+      ],
+      "strategy_outlook": "次日操作策略：指数短期延续窄幅震荡整固格局，科创板受地缘及算力情绪压制表现偏弱，建议保持底仓控制，避免盲目追高。重点关注晚间特朗普记者会释放的政策信号。操作上聚焦两大方向：一是受益于政策催化的数据要素与信创安全板块；二是等待半导体及AI算力链回调充分后的中长线布局机会。风险提示：海外地缘政治摩擦加剧、美联储政策预期反复及汇率波动风险。"
+    },
+    "us_market": [
+      {
+        "symbol": "^IXIC",
+        "name": "纳斯达克综合",
+        "price": 25187.15,
+        "change_pct": 0.63
+      },
+      {
+        "symbol": "^GSPC",
+        "name": "标普500",
+        "price": 7430.93,
+        "change_pct": 0.71
+      },
+      {
+        "symbol": "^DJI",
+        "name": "道琼斯",
+        "price": 50539.15,
+        "change_pct": 0.86
+      },
+      {
+        "symbol": "^SOX",
+        "name": "费城半导体指数",
+        "price": 9743.25,
+        "change_pct": -0.9
+      },
+      {
+        "symbol": "NVDA",
+        "name": "英伟达 (AI算力锚)",
+        "price": 141.83,
+        "change_pct": 0.72
+      },
+      {
+        "symbol": "MU",
+        "name": "美光科技 (存储芯片)",
+        "price": 760.19,
+        "change_pct": -1.41
+      },
+      {
+        "symbol": "TSM",
+        "name": "台积电 (晶圆代工)",
+        "price": 348.11,
+        "change_pct": -0.5
+      },
+      {
+        "symbol": "AAPL",
+        "name": "苹果",
+        "price": 345.67,
+        "change_pct": 0.95
+      },
+      {
+        "symbol": "MSFT",
+        "name": "微软",
+        "price": 466.63,
+        "change_pct": 1.4
+      },
+      {
+        "symbol": "GC=F",
+        "name": "COMEX黄金 (避险锚)",
+        "price": 3611.4,
+        "change_pct": -0.97
+      },
+      {
+        "symbol": "BTC-USD",
+        "name": "比特币 (风险偏好锚)",
+        "price": 48122.89,
+        "change_pct": -2.26
+      },
+      {
+        "symbol": "^TNX",
+        "name": "10年期美债收益率",
+        "price": 5.03,
+        "change_pct": 0.0
+      },
+      {
+        "symbol": "DX-Y.NYB",
+        "name": "美元指数 (DXY)",
+        "price": 106.35,
+        "change_pct": 0.27
+      }
+    ],
+    "ashare_market": {
+      "indices": [
+        {
+          "code": "000001",
+          "name": "上证指数",
+          "price": 3553.67,
+          "change_pct": -0.11,
+          "amount_yi": 5205.3
+        },
+        {
+          "code": "399001",
+          "name": "深证成指",
+          "price": 10274.88,
+          "change_pct": -0.34,
+          "amount_yi": 6140.8
+        },
+        {
+          "code": "399006",
+          "name": "创业板指",
+          "price": 2194.4,
+          "change_pct": 0.23,
+          "amount_yi": 2758.2
+        },
+        {
+          "code": "000688",
+          "name": "科创50",
+          "price": 1212.07,
+          "change_pct": -1.83,
+          "amount_yi": 611.3
+        },
+        {
+          "code": "000300",
+          "name": "沪深300",
+          "price": 3899.96,
+          "change_pct": -0.07,
+          "amount_yi": 3083.4
+        }
+      ],
+      "top_sectors": [],
+      "bottom_sectors": []
+    }
+  },
+  {
     "id": "20261228_183246",
     "mode": "afternoon_ashare",
     "generated_at": "2026-12-28 18:32:46 BJT",
