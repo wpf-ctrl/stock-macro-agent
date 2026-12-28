@@ -27,11 +27,22 @@ if not hasattr(sys.modules["google.genai"], "types"):
 
 from src.collectors.news_feeds import _interleave_by_source
 from src.config import DATA_DIR, OUTPUT_DIR
+from src.notifiers.personal_wechat import _normalize_bark_endpoint
 from src.renderers.dashboard import update_dashboard_data
 from src.renderers.formatter import format_personal_wechat_markdown, format_wechat_oa_html
 
 
 class TestMacroPipeline(unittest.TestCase):
+    def test_normalize_bark_endpoint(self) -> None:
+        self.assertEqual(
+            _normalize_bark_endpoint("https://api.day.app/abc123/测试内容"),
+            "https://api.day.app/abc123",
+        )
+        self.assertEqual(
+            _normalize_bark_endpoint("abc123"),
+            "https://api.day.app/abc123",
+        )
+
     def test_interleave_by_source(self) -> None:
         items = [
             {"id": "1", "source": "A"},

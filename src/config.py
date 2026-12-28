@@ -68,7 +68,13 @@ class Settings:
 
     pushplus_token: str = field(default_factory=lambda: os.getenv("PUSHPLUS_TOKEN", "").strip())
     serverchan_sendkey: str = field(default_factory=lambda: os.getenv("SERVERCHAN_SENDKEY", "").strip())
-    bark_url: str = field(default_factory=lambda: os.getenv("BARK_URL", "").strip())
+    bark_urls: list[str] = field(
+        default_factory=lambda: [
+            u.strip()
+            for u in os.getenv("BARK_URL", "").replace("\n", ",").split(",")
+            if u.strip()
+        ]
+    )
     wxpusher_app_token: str = field(default_factory=lambda: os.getenv("WXPUSHER_APP_TOKEN", "").strip())
     wxpusher_uids: list[str] = field(
         default_factory=lambda: [

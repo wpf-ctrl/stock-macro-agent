@@ -10,21 +10,20 @@ from src.config import get_settings
 logger = logging.getLogger(__name__)
 
 
-def send_bark(title: str, body: str, url: str = "", is_urgent: bool = False) -> bool:
-    """Send iOS native push via Bark (supports full Bark URL or raw device key)."""
-    settings = get_settings()
-    raw = settings.bark_url
-    if not raw:
-        logger.info("Bark not configured; skipping.")
-        return False
-
+def _normalize_bark_endpoint(raw: str) -> str:
     if raw.startswith("http://") or raw.startswith("https://"):
         base = raw.rstrip("/")
-        # If user pasted https://api.day.app/KEY/sample_text, keep only https://api.day.app/KEY
         parts = base.split("/")
-        endpoint = "/".join(parts[:4]) if len(parts) >= 4 else base
-    else:
-        endpoint = f"https://api.day.app/{raw.strip('/')}"
+        return "/".join(parts[:4]) if len(parts) >= 4 else base
+    return f"https://api.day.app/{raw.strip('/')}"
+
+
+def send_bark(title: str, body: str, url: str = "", is_urgent: bool = False) -> bool:
+    """Send iOS native push via Bark to one or more devices (comma/newline separated BARK_URL)."""
+    settings = get_settings()
+    if not settings.bark_urls:
+        logger.info("Bark not configured; skipping.")
+        return False
 
     payload = {
         "title": title[:80],
@@ -35,12 +34,22 @@ def send_bark(title: str, body: str, url: str = "", is_urgent: bool = False) -> 
     if url:
         payload["url"] = url
 
-    resp = requests.post(endpoint, json=payload, timeout=15)
-    resp.raise_for_status()
-    data = resp.json()
-    if data.get("code") != 200:
-        raise RuntimeError(f"Bark error: {data}")
-    logger.info("Bark iOS push sent successfully.")
+    success_count = 0
+    for idx, raw in enumerate(settings.bark_urls, start=1):
+        endpoint = _normalize_bark_endpoint(raw)
+        try:
+            resp = requests.post(endpoint, json=payload, timeout=15)
+            resp.raise_for_status()
+            data = resp.json()
+            if data.get("code") != 200:
+                raise RuntimeError(f"Bark error: {data}")
+            success_count += 1
+            logger.info("Bark iOS push #%d sent successfully.", idx)
+        except Exception as exc:
+            logger.error("Bark iOS push #%d failed: %s", idx, exc)
+
+    if success_count == 0:
+        raise RuntimeError("All Bark push targets failed.")
     return True
 
 
