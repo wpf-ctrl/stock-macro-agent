@@ -186,21 +186,27 @@ def _fetch_x_via_official_api(handle: str, bearer_token: str, limit: int) -> lis
     return items
 
 
-def _fetch_x_via_twitterapi_io(handle: str, api_key: str, limit: int) -> list[dict[str, Any]]:
-    resp = requests.get(
-        "https://api.twitterapi.io/twitter/user/last_tweets",
-        headers={"X-API-Key": api_key},
-        params={"userName": handle},
-        timeout=10,
+def _fetch_x_via_twexapi(handle: str, api_key: str, limit: int) -> list[dict[str, Any]]:
+    """Fetch latest tweets for an X handle via TwexAPI timeline endpoint."""
+    resp = requests.post(
+        f"https://api.twexapi.io/twitter/{handle}/timeline/page",
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        },
+        json={},
+        timeout=12,
     )
     resp.raise_for_status()
-    tweets = resp.json().get("data", {}).get("tweets") or resp.json().get("tweets") or []
+    payload = resp.json()
+    tweets = payload.get("data") or []
     items: list[dict[str, Any]] = []
     for tw in tweets[:limit]:
-        text = " ".join(str(tw.get("text") or tw.get("full_text") or "").split())
+        raw_text = str(tw.get("full_text") or tw.get("text") or "").strip()
+        text = " ".join(raw_text.split())
         if not text:
             continue
-        tw_id = str(tw.get("id", ""))
+        tw_id = str(tw.get("tweet_id") or tw.get("id") or "")
         items.append(
             {
                 "id": _make_id(f"X@{handle}", tw_id or text[:80]),
@@ -208,8 +214,8 @@ def _fetch_x_via_twitterapi_io(handle: str, api_key: str, limit: int) -> list[di
                 "category": "kol",
                 "title": text[:80],
                 "summary": text[:800],
-                "link": str(tw.get("url") or (f"https://x.com/{handle}/status/{tw_id}" if tw_id else f"https://x.com/{handle}")),
-                "published": str(tw.get("createdAt") or tw.get("created_at") or ""),
+                "link": f"https://x.com/{handle}/status/{tw_id}" if tw_id else f"https://x.com/{handle}",
+                "published": str(tw.get("created_at") or ""),
             }
         )
     return items
@@ -258,8 +264,8 @@ def _fetch_x_via_syndication(handle: str, limit: int) -> list[dict[str, Any]]:
 
 def fetch_kol_x_feeds(limit_per_handle: int = 8) -> list[dict[str, Any]]:
     """Fetch X/Twitter KOL updates (e.g. @KZG6886) with 4-tier fallback:
-    1) Official X API v2 (X_BEARER_TOKEN)
-    2) twitterapi.io (TWITTERAPI_IO_KEY)
+    1) TwexAPI (TWEXAPI_KEY)
+    2) Official X API v2 (X_BEARER_TOKEN)
     3) X Syndication embed JSON
     4) Public RSS mirrors
     """
@@ -270,23 +276,23 @@ def fetch_kol_x_feeds(limit_per_handle: int = 8) -> list[dict[str, Any]]:
     for handle in settings.kol_x_handles:
         handle_items: list[dict[str, Any]] = []
 
-        # Tier 1: Official X API v2
-        if settings.x_bearer_token:
+        # Tier 1: TwexAPI
+        if settings.twexapi_key:
+            try:
+                handle_items = _fetch_x_via_twexapi(handle, settings.twexapi_key, limit_per_handle)
+                if handle_items:
+                    logger.info("Fetched %d posts for X @%s via TwexAPI", len(handle_items), handle)
+            except Exception as exc:
+                logger.warning("TwexAPI failed for @%s: %s", handle, exc)
+
+        # Tier 2: Official X API v2
+        if not handle_items and settings.x_bearer_token:
             try:
                 handle_items = _fetch_x_via_official_api(handle, settings.x_bearer_token, limit_per_handle)
                 if handle_items:
                     logger.info("Fetched %d posts for X @%s via Official X API v2", len(handle_items), handle)
             except Exception as exc:
                 logger.warning("Official X API v2 failed for @%s: %s", handle, exc)
-
-        # Tier 2: twitterapi.io
-        if not handle_items and settings.twitterapi_io_key:
-            try:
-                handle_items = _fetch_x_via_twitterapi_io(handle, settings.twitterapi_io_key, limit_per_handle)
-                if handle_items:
-                    logger.info("Fetched %d posts for X @%s via twitterapi.io", len(handle_items), handle)
-            except Exception as exc:
-                logger.warning("twitterapi.io failed for @%s: %s", handle, exc)
 
         # Tier 3: X Syndication embed JSON
         if not handle_items:
@@ -334,7 +340,7 @@ def fetch_kol_x_feeds(limit_per_handle: int = 8) -> list[dict[str, Any]]:
         if not handle_items:
             logger.warning(
                 "Could not fetch live tweets for X @%s via anonymous mirrors. "
-                "Configure CUSTOM_KOL_RSS_URLS (e.g. RSS.app), TWITTERAPI_IO_KEY, or X_BEARER_TOKEN for guaranteed delivery.",
+                "Configure TWEXAPI_KEY, X_BEARER_TOKEN, or CUSTOM_KOL_RSS_URLS for guaranteed delivery.",
                 handle,
             )
         items.extend(handle_items)

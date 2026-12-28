@@ -27,8 +27,8 @@ jobs:
           WXPUSHER_UIDS: ${{ secrets.WXPUSHER_UIDS }}
           WECOM_WEBHOOK_URL: ${{ secrets.WECOM_WEBHOOK_URL }}
           DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+          TWEXAPI_KEY: ${{ secrets.TWEXAPI_KEY }}
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
-          TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
           KOL_X_HANDLES: ${{ vars.KOL_X_HANDLES || 'KZG6886' }}
           CUSTOM_KOL_RSS_URLS: ${{ vars.CUSTOM_KOL_RSS_URLS }}
         run: python -m src.main --mode premarket_us

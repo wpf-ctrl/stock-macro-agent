@@ -31,8 +31,8 @@ jobs:
           WECHAT_OA_PROXY_URL: ${{ secrets.WECHAT_OA_PROXY_URL }}
           WECHAT_OA_THUMB_MEDIA_ID: ${{ secrets.WECHAT_OA_THUMB_MEDIA_ID }}
           DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+          TWEXAPI_KEY: ${{ secrets.TWEXAPI_KEY }}
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
-          TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
           KOL_X_HANDLES: ${{ vars.KOL_X_HANDLES || 'KZG6886' }}
           CUSTOM_KOL_RSS_URLS: ${{ vars.CUSTOM_KOL_RSS_URLS }}
         run: python -m src.main --mode afternoon_ashare
