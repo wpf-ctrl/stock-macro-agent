@@ -3,6 +3,11 @@
 from __future__ import annotations
 
 import logging
+import smtplib
+from email.header import Header
+from email.mime.text import MIMEText
+from email.utils import formataddr
+
 import requests
 
 from src.config import get_settings
@@ -50,6 +55,28 @@ def send_bark(title: str, body: str, url: str = "", is_urgent: bool = False) -> 
 
     if success_count == 0:
         raise RuntimeError("All Bark push targets failed.")
+    return True
+
+
+def send_email_html(title: str, html_content: str, fallback_text: str = "") -> bool:
+    """Send rich styled HTML report via QQ Email (or custom SMTP) over SSL."""
+    settings = get_settings()
+    if not settings.smtp_email or not settings.smtp_auth_code:
+        logger.info("SMTP email not configured; skipping.")
+        return False
+
+    recipients = settings.email_to or [settings.smtp_email]
+    body = html_content or f"<pre>{fallback_text}</pre>"
+    msg = MIMEText(body, "html", "utf-8")
+    msg["Subject"] = Header(f"📡 {title}", "utf-8")
+    msg["From"] = formataddr(("Stock Macro Agent", settings.smtp_email))
+    msg["To"] = ", ".join(recipients)
+
+    with smtplib.SMTP_SSL(settings.smtp_host, settings.smtp_port, timeout=20) as server:
+        server.login(settings.smtp_email, settings.smtp_auth_code)
+        server.sendmail(settings.smtp_email, recipients, msg.as_string())
+
+    logger.info("HTML email sent successfully to %d recipient(s).", len(recipients))
     return True
 
 
@@ -165,6 +192,7 @@ def notify_personal_wechat(
     settings = get_settings()
     results = {
         "bark": False,
+        "email": False,
         "pushplus": False,
         "serverchan": False,
         "wxpusher": False,
@@ -180,6 +208,11 @@ def notify_personal_wechat(
         )
     except Exception as exc:
         logger.error("Bark send failed: %s", exc)
+
+    try:
+        results["email"] = send_email_html(title=title, html_content=html_content, fallback_text=markdown_content)
+    except Exception as exc:
+        logger.error("Email send failed: %s", exc)
 
     try:
         results["pushplus"] = send_pushplus(title, markdown_content, html_content=html_content)

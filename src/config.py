@@ -75,6 +75,17 @@ class Settings:
             if u.strip()
         ]
     )
+    smtp_email: str = field(default_factory=lambda: os.getenv("SMTP_EMAIL", "").strip())
+    smtp_auth_code: str = field(default_factory=lambda: os.getenv("SMTP_AUTH_CODE", "").strip())
+    smtp_host: str = field(default_factory=lambda: os.getenv("SMTP_HOST", "smtp.qq.com").strip())
+    smtp_port: int = field(default_factory=lambda: int(os.getenv("SMTP_PORT", "465").strip() or "465"))
+    email_to: list[str] = field(
+        default_factory=lambda: [
+            e.strip()
+            for e in os.getenv("EMAIL_TO", "").replace("\n", ",").split(",")
+            if e.strip()
+        ]
+    )
     wxpusher_app_token: str = field(default_factory=lambda: os.getenv("WXPUSHER_APP_TOKEN", "").strip())
     wxpusher_uids: list[str] = field(
         default_factory=lambda: [
