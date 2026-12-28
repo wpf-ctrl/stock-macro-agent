@@ -26,6 +26,7 @@ US_MARKET_TICKERS: dict[str, str] = {
     "TSM": "台积电 (晶圆代工)",
     "AAPL": "苹果",
     "MSFT": "微软",
+    "GC=F": "COMEX黄金 (避险锚)",
     "BTC-USD": "比特币 (风险偏好锚)",
     "^TNX": "10年期美债收益率",
     "DX-Y.NYB": "美元指数 (DXY)",

@@ -38,7 +38,7 @@ def format_personal_wechat_markdown(
     ]
 
     if us_market:
-        key_us = [m for m in us_market if m["symbol"] in {"^IXIC", "^SOX", "NVDA", "MU", "BTC-USD", "^TNX"}]
+        key_us = [m for m in us_market if m["symbol"] in {"^IXIC", "^SOX", "NVDA", "MU", "GC=F", "BTC-USD", "^TNX"}]
         us_str = " ｜ ".join(f"{m['name'].split(' ')[0]} {m['change_pct']:+.2f}%" for m in key_us)
         if us_str:
             lines.append(f"**🌍 外围锚点**：{us_str}")
@@ -144,7 +144,7 @@ def format_wechat_oa_html(
         f"<tr><td style='padding:6px 8px;border-bottom:1px solid #eee;'>{html.escape(m['name'])}</td>"
         f"<td style='padding:6px 8px;border-bottom:1px solid #eee;text-align:right;'>{m['price']}</td>"
         f"<td style='padding:6px 8px;border-bottom:1px solid #eee;text-align:right;color:{'#d93025' if m['change_pct']>=0 else '#188038'};'>{m['change_pct']:+.2f}%</td></tr>"
-        for m in us_market[:8]
+        for m in us_market
     )
 
     ashare_rows = "".join(

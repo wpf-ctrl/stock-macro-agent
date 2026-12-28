@@ -23,6 +23,7 @@ STOOQ_MAP: dict[str, str] = {
     "TSM": "tsm.us",
     "AAPL": "aapl.us",
     "MSFT": "msft.us",
+    "GC=F": "xauusd",
     "BTC-USD": "btcusd",
 }
 
