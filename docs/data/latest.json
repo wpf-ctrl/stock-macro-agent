@@ -1,0 +1,57 @@
+{
+  "id": "20261228_095153",
+  "mode": "morning_us",
+  "generated_at": "2026-12-28 09:51:53 BJT",
+  "news_count": 12,
+  "analysis": {
+    "report_title": "美股硬科技早报测试",
+    "has_alert": true,
+    "market_temperature": "偏暖",
+    "core_conclusion": "AI算力需求维持高景气。",
+    "signals": [
+      {
+        "event_summary": "英伟达数据中心指引超预期",
+        "sentiment": "🔴 利好",
+        "impact_level": "S",
+        "transmission_logic": "算力资本开支扩张带动光模块与存储需求。",
+        "affected_sectors": {
+          "us": [
+            "AI算力",
+            "半导体"
+          ],
+          "a_share": [
+            "光模块",
+            "存储芯片"
+          ]
+        }
+      }
+    ],
+    "strategy_outlook": "聚焦算力与存储主线。"
+  },
+  "us_market": [
+    {
+      "symbol": "^IXIC",
+      "name": "纳斯达克综合",
+      "price": 20100.5,
+      "change_pct": 1.25
+    },
+    {
+      "symbol": "NVDA",
+      "name": "英伟达 (AI算力锚)",
+      "price": 145.2,
+      "change_pct": 3.4
+    }
+  ],
+  "ashare_market": {
+    "indices": [
+      {
+        "code": "000001",
+        "name": "上证指数",
+        "price": 3350.0,
+        "change_pct": 0.45
+      }
+    ],
+    "top_sectors": [],
+    "bottom_sectors": []
+  }
+}

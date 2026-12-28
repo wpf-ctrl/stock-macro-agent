@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宏观股票情报看板 · Stock Macro Agent</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #232d45;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --bull: #ef4444;
+      --bear: #10b981;
+      --neutral: #f59e0b;
+      --accent: #6366f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .meta { font-size: 13px; color: var(--muted); }
+    select {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px; font-size: 13px;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(99,102,241,0.16), rgba(16,185,129,0.08));
+      border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px;
+    }
+    .hero-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+    .badge {
+      font-size: 12px; padding: 2px 10px; border-radius: 999px;
+      background: rgba(99,102,241,0.2); border: 1px solid rgba(99,102,241,0.4);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .ticker {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    }
+    .ticker-name { font-size: 12px; color: var(--muted); }
+    .ticker-val { font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .up { color: var(--bull); }
+    .down { color: var(--bear); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .filter-btn {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 13px;
+    }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .signal-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 12px; border-left: 4px solid var(--neutral);
+    }
+    .signal-card.bull { border-left-color: var(--bull); }
+    .signal-card.bear { border-left-color: var(--bear); }
+    .signal-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .signal-logic { font-size: 14px; color: #d1d5db; margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+    .tag { background: #1e293b; padding: 2px 8px; border-radius: 6px; color: #cbd5e1; }
+    .outlook {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-top: 20px;
+    }
+    .empty { text-align: center; padding: 48px 16px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>📡 宏观股票情报看板</h1>
+        <div class="meta" id="metaLine">加载中...</div>
+      </div>
+      <div>
+        <select id="historySelect"></select>
+      </div>
+    </header>
+
+    <div id="app"><div class="empty">正在读取最新情报数据...</div></div>
+  </div>
+
+  <script>
+    let allHistory = [];
+    let currentFilter = 'ALL';
+
+    function pctClass(v) { return v >= 0 ? 'up' : 'down'; }
+    function fmtPct(v) { return (v >= 0 ? '+' : '') + Number(v).toFixed(2) + '%'; }
+
+    function renderRecord(rec) {
+      const app = document.getElementById('app');
+      if (!rec) {
+        app.innerHTML = '<div class="empty">暂无情报数据，请先运行一次 main.py 或 GitHub Actions。</div>';
+        return;
+      }
+      const a = rec.analysis || {};
+      document.getElementById('metaLine').textContent =
+        `${rec.generated_at} ｜ 模式: ${rec.mode} ｜ 采集快讯: ${rec.news_count || 0} 条`;
+
+      const tickers = [
+        ...(rec.ashare_market?.indices || []).map(i => ({ name: i.name, price: i.price, change_pct: i.change_pct })),
+        ...(rec.us_market || []).map(u => ({ name: u.name, price: u.price, change_pct: u.change_pct })),
+      ];
+
+      const signals = (a.signals || []).filter(s => {
+        if (currentFilter === 'ALL') return true;
+        return (s.sentiment || '').includes(currentFilter);
+      });
+
+      app.innerHTML = `
+        <section class="hero">
+          <div class="hero-top">
+            <span class="badge">市场温度: ${a.market_temperature || '未知'}</span>
+            <strong>${a.report_title || '宏观情报'}</strong>
+          </div>
+          <div>${a.core_conclusion || ''}</div>
+        </section>
+
+        <section class="grid">
+          ${tickers.map(t => `
+            <div class="ticker">
+              <div class="ticker-name">${t.name}</div>
+              <div class="ticker-val">${t.price} <span class="${pctClass(t.change_pct)}">${fmtPct(t.change_pct)}</span></div>
+            </div>
+          `).join('')}
+        </section>
+
+        <div class="filters">
+          ${['ALL', '利好', '利空', '中性'].map(f => `
+            <button class="filter-btn ${currentFilter === f ? 'active' : ''}" onclick="setFilter('${f}')">
+              ${f === 'ALL' ? '全部信号' : f}
+            </button>
+          `).join('')}
+        </div>
+
+        <section>
+          ${signals.length ? signals.map(s => {
+            const cls = (s.sentiment || '').includes('利好') ? 'bull' : ((s.sentiment || '').includes('利空') ? 'bear' : '');
+            const us = (s.affected_sectors?.us || []).map(x => `<span class="tag">美股: ${x}</span>`).join('');
+            const ashare = (s.affected_sectors?.a_share || []).map(x => `<span class="tag">A股: ${x}</span>`).join('');
+            return `
+              <div class="signal-card ${cls}">
+                <div class="signal-title">[${s.impact_level || 'B'}级] ${s.sentiment || ''} ｜ ${s.event_summary || ''}</div>
+                <div class="signal-logic">${s.transmission_logic || ''}</div>
+                <div class="tags">${us}${ashare}</div>
+              </div>
+            `;
+          }).join('') : '<div class="empty">当前筛选条件下暂无信号</div>'}
+        </section>
+
+        <section class="outlook">
+          <strong>🎯 策略与风控：</strong>
+          <div style="margin-top:6px;color:#d1d5db;">${a.strategy_outlook || ''}</div>
+        </section>
+      `;
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      const sel = document.getElementById('historySelect');
+      renderRecord(allHistory[sel.selectedIndex || 0]);
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('./data/history.json?t=' + Date.now());
+        if (res.ok) {
+          allHistory = await res.json();
+        }
+      } catch (_) {}
+
+      if (!allHistory.length) {
+        try {
+          const res = await fetch('./data/latest.json?t=' + Date.now());
+          if (res.ok) allHistory = [await res.json()];
+        } catch (_) {}
+      }
+
+      const sel = document.getElementById('historySelect');
+      sel.innerHTML = allHistory.map((r, idx) =>
+        `<option value="${idx}">${r.generated_at} (${r.mode})</option>`
+      ).join('');
+      sel.onchange = () => renderRecord(allHistory[sel.selectedIndex]);
+      renderRecord(allHistory[0]);
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "20261228_095153",
+    "mode": "morning_us",
+    "generated_at": "2026-12-28 09:51:53 BJT",
+    "news_count": 12,
+    "analysis": {
+      "report_title": "美股硬科技早报测试",
+      "has_alert": true,
+      "market_temperature": "偏暖",
+      "core_conclusion": "AI算力需求维持高景气。",
+      "signals": [
+        {
+          "event_summary": "英伟达数据中心指引超预期",
+          "sentiment": "🔴 利好",
+          "impact_level": "S",
+          "transmission_logic": "算力资本开支扩张带动光模块与存储需求。",
+          "affected_sectors": {
+            "us": [
+              "AI算力",
+              "半导体"
+            ],
+            "a_share": [
+              "光模块",
+              "存储芯片"
+            ]
+          }
+        }
+      ],
+      "strategy_outlook": "聚焦算力与存储主线。"
+    },
+    "us_market": [
+      {
+        "symbol": "^IXIC",
+        "name": "纳斯达克综合",
+        "price": 20100.5,
+        "change_pct": 1.25
+      },
+      {
+        "symbol": "NVDA",
+        "name": "英伟达 (AI算力锚)",
+        "price": 145.2,
+        "change_pct": 3.4
+      }
+    ],
+    "ashare_market": {
+      "indices": [
+        {
+          "code": "000001",
+          "name": "上证指数",
+          "price": 3350.0,
+          "change_pct": 0.45
+        }
+      ],
+      "top_sectors": [],
+      "bottom_sectors": []
+    }
+  },
+  {
+    "id": "20261228_173925",
+    "mode": "afternoon_ashare",
+    "generated_at": "2026-12-28 17:39:25 BJT",
+    "news_count": 48,
+    "analysis": {
+      "report_title": "[afternoon_ashare] 宏观情报演练 (12-28 17:39)",
+      "has_alert": true,
+      "market_temperature": "震荡分化",
+      "core_conclusion": "【演练模式】已成功采集 0 个全球核心标的与 48 条海外/国内快讯。配置 GEMINI_API_KEY 后将自动由 Gemini 进行高密度跨市场传导推演。",
+      "signals": [
+        {
+          "event_summary": "Trump says U.S. launched a ‘precision strike’ against Cuba",
+          "sentiment": "🔴 利好",
+          "impact_level": "A",
+          "transmission_logic": "海外算力资本开支维持高位，直接映射国内光模块、PCB及存储芯片供应链景气度。",
+          "affected_sectors": {
+            "us": [
+              "AI算力",
+              "存储芯片"
+            ],
+            "a_share": [
+              "光模块(CPO)",
+              "存储芯片",
+              "半导体设备"
+            ]
+          }
+        }
+      ],
+      "strategy_outlook": "紧盯纳指与10年期美债收益率锚定效应，A股聚焦高景气硬科技与政策催化主线。"
+    },
+    "us_market": [],
+    "ashare_market": {
+      "indices": [],
+      "top_sectors": [],
+      "bottom_sectors": []
+    }
+  },
+  {
+    "id": "20261228_092802",
+    "mode": "morning_us",
+    "generated_at": "2026-12-28 09:28:02 BJT",
+    "news_count": 12,
+    "analysis": {
+      "report_title": "美股硬科技早报测试",
+      "has_alert": true,
+      "market_temperature": "偏暖",
+      "core_conclusion": "AI算力需求维持高景气。",
+      "signals": [
+        {
+          "event_summary": "英伟达数据中心指引超预期",
+          "sentiment": "🔴 利好",
+          "impact_level": "S",
+          "transmission_logic": "算力资本开支扩张带动光模块与存储需求。",
+          "affected_sectors": {
+            "us": [
+              "AI算力",
+              "半导体"
+            ],
+            "a_share": [
+              "光模块",
+              "存储芯片"
+            ]
+          }
+        }
+      ],
+      "strategy_outlook": "聚焦算力与存储主线。"
+    },
+    "us_market": [
+      {
+        "symbol": "^IXIC",
+        "name": "纳斯达克综合",
+        "price": 20100.5,
+        "change_pct": 1.25
+      },
+      {
+        "symbol": "NVDA",
+        "name": "英伟达 (AI算力锚)",
+        "price": 145.2,
+        "change_pct": 3.4
+      }
+    ],
+    "ashare_market": {
+      "indices": [
+        {
+          "code": "000001",
+          "name": "上证指数",
+          "price": 3350.0,
+          "change_pct": 0.45
+        }
+      ],
+      "top_sectors": [],
+      "bottom_sectors": []
+    }
+  }
+]

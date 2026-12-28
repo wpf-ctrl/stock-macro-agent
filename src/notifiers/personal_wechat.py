@@ -1,0 +1,80 @@
+"""Push intelligence reports to Personal WeChat via WxPusher and/or WeCom Webhook."""
+
+from __future__ import annotations
+
+import logging
+import requests
+
+from src.config import get_settings
+
+logger = logging.getLogger(__name__)
+
+
+def send_wxpusher(title: str, markdown_content: str, url: str = "") -> bool:
+    settings = get_settings()
+    if not settings.wxpusher_app_token or not settings.wxpusher_uids:
+        logger.info("WxPusher not configured; skipping.")
+        return False
+
+    payload = {
+        "appToken": settings.wxpusher_app_token,
+        "content": markdown_content,
+        "summary": title[:95],
+        "contentType": 3,  # 3 = Markdown
+        "uids": settings.wxpusher_uids,
+    }
+    if url:
+        payload["url"] = url
+
+    resp = requests.post(
+        "https://wxpusher.zjiecode.com/api/send/message",
+        json=payload,
+        timeout=15,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    if data.get("code") != 1000:
+        raise RuntimeError(f"WxPusher error: {data}")
+    logger.info("WxPusher sent successfully.")
+    return True
+
+
+def send_wecom_webhook(markdown_content: str) -> bool:
+    settings = get_settings()
+    if not settings.wecom_webhook_url:
+        logger.info("WeCom webhook not configured; skipping.")
+        return False
+
+    # WeCom markdown limit is 4096 bytes
+    content = markdown_content
+    while len(content.encode("utf-8")) > 3950:
+        content = content[:-100] + "\n\n...(内容过长已截断，完整版请看看板)"
+
+    resp = requests.post(
+        settings.wecom_webhook_url,
+        json={"msgtype": "markdown", "markdown": {"content": content}},
+        timeout=15,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    if data.get("errcode") != 0:
+        raise RuntimeError(f"WeCom webhook error: {data}")
+    logger.info("WeCom webhook sent successfully.")
+    return True
+
+
+def notify_personal_wechat(title: str, markdown_content: str) -> dict[str, bool]:
+    settings = get_settings()
+    results = {"wxpusher": False, "wecom": False}
+
+    try:
+        results["wxpusher"] = send_wxpusher(title, markdown_content, url=settings.dashboard_url)
+    except Exception as exc:
+        logger.error("WxPusher send failed: %s", exc)
+
+    try:
+        results["wecom"] = send_wecom_webhook(markdown_content)
+    except Exception as exc:
+        logger.error("WeCom send failed: %s", exc)
+
+    return results
