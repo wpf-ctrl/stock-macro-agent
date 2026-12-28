@@ -1,5 +1,201 @@
 [
   {
+    "id": "20261228_181706",
+    "mode": "afternoon_ashare",
+    "generated_at": "2026-12-28 18:17:06 BJT",
+    "news_count": 48,
+    "analysis": {
+      "report_title": "地缘摩擦升级，半导体国产替代迎硬仗",
+      "has_alert": true,
+      "market_temperature": "震荡分化",
+      "core_conclusion": "全球宏观进入“高利率+地缘动荡”双重挤压期。美联储降息预期受阻，10年期美债收益率维持5%高位，压制全球风险资产估值。特朗普政府对华芯片出口管制法案落地，叠加古巴地缘局势突变，避险情绪升温。A股科创板领跌反映市场对先进制程设备及AI算力供应链断供的深度担忧，资金正从高位科技股撤出，转向防御性板块。",
+      "signals": [
+        {
+          "event_summary": "美国芯片出口管制法案自动生效，对华技术封锁进一步收紧",
+          "sentiment": "🟢 利空",
+          "impact_level": "S",
+          "transmission_logic": "直接切断先进制程设备与高端算力芯片供应，倒逼国内半导体产业链加速国产替代，短期内相关企业面临订单交付与技术升级的双重压力。",
+          "affected_sectors": {
+            "us": [
+              "半导体设备",
+              "英伟达"
+            ],
+            "a_share": [
+              "半导体设备",
+              "光刻机",
+              "先进封装"
+            ]
+          }
+        },
+        {
+          "event_summary": "特朗普宣布对古巴实施精准打击，地缘政治风险溢价飙升",
+          "sentiment": "🟢 利空",
+          "impact_level": "A",
+          "transmission_logic": "地缘冲突引发全球避险情绪，美元指数走强，压制新兴市场流动性，资金倾向于流出高估值成长股，转向黄金及防御性资产。",
+          "affected_sectors": {
+            "us": [
+              "国防军工",
+              "能源"
+            ],
+            "a_share": [
+              "军工",
+              "黄金",
+              "石油"
+            ]
+          }
+        },
+        {
+          "event_summary": "新加坡查处涉案1.6亿美元的非法算力服务器转运案",
+          "sentiment": "🟢 利空",
+          "impact_level": "B",
+          "transmission_logic": "监管机构对AI算力流向的穿透式监管加强，导致全球AI算力供应链合规成本上升，短期抑制算力租赁与数据中心建设预期。",
+          "affected_sectors": {
+            "us": [
+              "AI算力",
+              "云服务"
+            ],
+            "a_share": [
+              "算力租赁",
+              "服务器"
+            ]
+          }
+        },
+        {
+          "event_summary": "特朗普抨击美联储为“国家最危险敌人”，施压降息",
+          "sentiment": "🟡 中性分化",
+          "impact_level": "A",
+          "transmission_logic": "行政干预货币政策预期增加市场波动，若美联储被迫降息则利好流动性，但若通胀反弹则加剧滞胀担忧，市场处于政策博弈期。",
+          "affected_sectors": {
+            "us": [
+              "银行",
+              "科技成长"
+            ],
+            "a_share": [
+              "券商",
+              "核心资产"
+            ]
+          }
+        }
+      ],
+      "strategy_outlook": "当前市场处于政策落地后的情绪释放期，科创50破位显示资金避险意愿强烈。操作上，建议严控仓位，回避受出口管制影响的半导体上游及高位AI题材。关注具备高股息、防御属性的红利资产，以及国产替代逻辑下具备自主可控能力的军工与信创板块。警惕次日开盘后的惯性下探，重点观察权重股能否在3500点附近企稳。"
+    },
+    "us_market": [
+      {
+        "symbol": "^IXIC",
+        "name": "纳斯达克综合",
+        "price": 25187.15,
+        "change_pct": 0.63
+      },
+      {
+        "symbol": "^GSPC",
+        "name": "标普500",
+        "price": 7430.93,
+        "change_pct": 0.71
+      },
+      {
+        "symbol": "^DJI",
+        "name": "道琼斯",
+        "price": 50539.15,
+        "change_pct": 0.86
+      },
+      {
+        "symbol": "^SOX",
+        "name": "费城半导体指数",
+        "price": 9743.25,
+        "change_pct": -0.9
+      },
+      {
+        "symbol": "NVDA",
+        "name": "英伟达 (AI算力锚)",
+        "price": 141.83,
+        "change_pct": 0.72
+      },
+      {
+        "symbol": "MU",
+        "name": "美光科技 (存储芯片)",
+        "price": 760.19,
+        "change_pct": -1.41
+      },
+      {
+        "symbol": "TSM",
+        "name": "台积电 (晶圆代工)",
+        "price": 348.11,
+        "change_pct": -0.5
+      },
+      {
+        "symbol": "AAPL",
+        "name": "苹果",
+        "price": 345.67,
+        "change_pct": 0.95
+      },
+      {
+        "symbol": "MSFT",
+        "name": "微软",
+        "price": 466.63,
+        "change_pct": 1.4
+      },
+      {
+        "symbol": "BTC-USD",
+        "name": "比特币 (风险偏好锚)",
+        "price": 48258.22,
+        "change_pct": -1.99
+      },
+      {
+        "symbol": "^TNX",
+        "name": "10年期美债收益率",
+        "price": 5.03,
+        "change_pct": 0.0
+      },
+      {
+        "symbol": "DX-Y.NYB",
+        "name": "美元指数 (DXY)",
+        "price": 106.36,
+        "change_pct": 0.29
+      }
+    ],
+    "ashare_market": {
+      "indices": [
+        {
+          "code": "000001",
+          "name": "上证指数",
+          "price": 3553.67,
+          "change_pct": -0.11,
+          "amount_yi": 5205.3
+        },
+        {
+          "code": "399001",
+          "name": "深证成指",
+          "price": 10274.88,
+          "change_pct": -0.34,
+          "amount_yi": 6140.8
+        },
+        {
+          "code": "399006",
+          "name": "创业板指",
+          "price": 2194.4,
+          "change_pct": 0.23,
+          "amount_yi": 2758.2
+        },
+        {
+          "code": "000688",
+          "name": "科创50",
+          "price": 1212.07,
+          "change_pct": -1.83,
+          "amount_yi": 611.3
+        },
+        {
+          "code": "000300",
+          "name": "沪深300",
+          "price": 3899.96,
+          "change_pct": -0.07,
+          "amount_yi": 3083.4
+        }
+      ],
+      "top_sectors": [],
+      "bottom_sectors": []
+    }
+  },
+  {
     "id": "20261228_180710",
     "mode": "afternoon_ashare",
     "generated_at": "2026-12-28 18:07:10 BJT",
