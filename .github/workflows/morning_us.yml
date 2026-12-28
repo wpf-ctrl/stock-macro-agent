@@ -1,9 +1,7 @@
-name: US Close Morning Report (06:15 BJT)
+name: US Close Morning Report (07:00 BJT)
 
 on:
-  schedule:
-    # 06:15 BJT (UTC+8) Tue-Sat = 22:15 UTC Mon-Fri (after US market close)
-    - cron: '15 22 * * 1-5'
+  # Triggered on time via external cron-job.org (06:59 BJT Tue-Sat) to avoid GitHub cron delays
   workflow_dispatch:
 
 permissions:

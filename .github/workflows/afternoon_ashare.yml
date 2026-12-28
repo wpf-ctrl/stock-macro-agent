@@ -1,9 +1,7 @@
 name: A-Share Daily Review (16:00 BJT)
 
 on:
-  schedule:
-    # 16:00 BJT (UTC+8) Mon-Fri = 08:00 UTC Mon-Fri
-    - cron: '0 8 * * 1-5'
+  # Triggered on time via external cron-job.org (16:00 BJT Mon-Fri) to avoid GitHub cron delays
   workflow_dispatch:
 
 permissions:
