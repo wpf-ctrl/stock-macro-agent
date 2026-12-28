@@ -108,12 +108,24 @@ def run_pipeline(mode: str, dry_run: bool = False, skip_push: bool = False) -> N
             except Exception as exc:
                 logger.error("WeChat OA draft push failed: %s", exc)
 
-    # Push to personal WeChat (PushPlus uses rich HTML cards; WeCom/ServerChan use Markdown)
+    # Push to personal channels (Bark iOS native, PushPlus HTML, WeCom/ServerChan Markdown)
+    top_signals = "；".join(
+        f"{s.get('sentiment', '')} {s.get('event_summary', '')}"
+        for s in analysis.get("signals", [])[:2]
+    )
+    short_summary = f"{analysis.get('core_conclusion', '')[:160]}\n{top_signals}".strip()
+
     if skip_push or dry_run:
         logger.info("Dry-run / skip-push enabled. Personal WeChat preview:\n%s", md_msg)
     else:
-        res = notify_personal_wechat(title, md_msg, html_content=oa_html)
-        logger.info("Personal WeChat push results: %s", res)
+        res = notify_personal_wechat(
+            title,
+            md_msg,
+            html_content=oa_html,
+            short_summary=short_summary,
+            is_urgent=(mode == "intraday_alert"),
+        )
+        logger.info("Personal push results: %s", res)
 
 
 def main() -> None:

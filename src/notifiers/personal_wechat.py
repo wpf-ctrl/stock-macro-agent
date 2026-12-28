@@ -10,6 +10,40 @@ from src.config import get_settings
 logger = logging.getLogger(__name__)
 
 
+def send_bark(title: str, body: str, url: str = "", is_urgent: bool = False) -> bool:
+    """Send iOS native push via Bark (supports full Bark URL or raw device key)."""
+    settings = get_settings()
+    raw = settings.bark_url
+    if not raw:
+        logger.info("Bark not configured; skipping.")
+        return False
+
+    if raw.startswith("http://") or raw.startswith("https://"):
+        base = raw.rstrip("/")
+        # If user pasted https://api.day.app/KEY/sample_text, keep only https://api.day.app/KEY
+        parts = base.split("/")
+        endpoint = "/".join(parts[:4]) if len(parts) >= 4 else base
+    else:
+        endpoint = f"https://api.day.app/{raw.strip('/')}"
+
+    payload = {
+        "title": title[:80],
+        "body": body[:450],
+        "group": "StockMacroAgent",
+        "level": "timeSensitive" if is_urgent else "active",
+    }
+    if url:
+        payload["url"] = url
+
+    resp = requests.post(endpoint, json=payload, timeout=15)
+    resp.raise_for_status()
+    data = resp.json()
+    if data.get("code") != 200:
+        raise RuntimeError(f"Bark error: {data}")
+    logger.info("Bark iOS push sent successfully.")
+    return True
+
+
 def send_pushplus(title: str, markdown_content: str, html_content: str = "") -> bool:
     settings = get_settings()
     if not settings.pushplus_token:
@@ -112,14 +146,31 @@ def send_wecom_webhook(markdown_content: str) -> bool:
     return True
 
 
-def notify_personal_wechat(title: str, markdown_content: str, html_content: str = "") -> dict[str, bool]:
+def notify_personal_wechat(
+    title: str,
+    markdown_content: str,
+    html_content: str = "",
+    short_summary: str = "",
+    is_urgent: bool = False,
+) -> dict[str, bool]:
     settings = get_settings()
     results = {
+        "bark": False,
         "pushplus": False,
         "serverchan": False,
         "wxpusher": False,
         "wecom": False,
     }
+
+    try:
+        results["bark"] = send_bark(
+            title=title,
+            body=short_summary or markdown_content[:300],
+            url=settings.dashboard_url,
+            is_urgent=is_urgent,
+        )
+    except Exception as exc:
+        logger.error("Bark send failed: %s", exc)
 
     try:
         results["pushplus"] = send_pushplus(title, markdown_content, html_content=html_content)
