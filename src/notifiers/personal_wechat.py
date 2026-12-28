@@ -10,17 +10,18 @@ from src.config import get_settings
 logger = logging.getLogger(__name__)
 
 
-def send_pushplus(title: str, markdown_content: str) -> bool:
+def send_pushplus(title: str, markdown_content: str, html_content: str = "") -> bool:
     settings = get_settings()
     if not settings.pushplus_token:
         logger.info("PushPlus not configured; skipping.")
         return False
 
+    use_html = bool(html_content)
     payload = {
         "token": settings.pushplus_token,
         "title": title[:100],
-        "content": markdown_content,
-        "template": "markdown",
+        "content": html_content if use_html else markdown_content,
+        "template": "html" if use_html else "markdown",
         "channel": "wechat",
     }
     resp = requests.post(
@@ -32,7 +33,7 @@ def send_pushplus(title: str, markdown_content: str) -> bool:
     data = resp.json()
     if data.get("code") != 200:
         raise RuntimeError(f"PushPlus error: {data}")
-    logger.info("PushPlus sent successfully to WeChat.")
+    logger.info("PushPlus sent successfully to WeChat (template=%s).", payload["template"])
     return True
 
 
@@ -111,7 +112,7 @@ def send_wecom_webhook(markdown_content: str) -> bool:
     return True
 
 
-def notify_personal_wechat(title: str, markdown_content: str) -> dict[str, bool]:
+def notify_personal_wechat(title: str, markdown_content: str, html_content: str = "") -> dict[str, bool]:
     settings = get_settings()
     results = {
         "pushplus": False,
@@ -121,7 +122,7 @@ def notify_personal_wechat(title: str, markdown_content: str) -> dict[str, bool]
     }
 
     try:
-        results["pushplus"] = send_pushplus(title, markdown_content)
+        results["pushplus"] = send_pushplus(title, markdown_content, html_content=html_content)
     except Exception as exc:
         logger.error("PushPlus send failed: %s", exc)
 

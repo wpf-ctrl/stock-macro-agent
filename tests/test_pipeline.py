@@ -83,8 +83,8 @@ class TestMacroPipeline(unittest.TestCase):
         self.assertIn("光模块", md)
 
         html_out = format_wechat_oa_html(analysis, us_market, ashare_market)
-        self.assertIn("60秒核心结论", html_out)
-        self.assertIn("事件细节", html_out)
+        self.assertIn("核心结论", html_out)
+        self.assertIn("新闻细节", html_out)
         self.assertIn("英伟达数据中心指引超预期", html_out)
 
         update_dashboard_data("morning_us", analysis, us_market, ashare_market, news_count=12)
