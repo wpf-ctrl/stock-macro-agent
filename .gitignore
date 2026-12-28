@@ -8,4 +8,5 @@ venv/
 .idea/
 output/
 state/seen_alerts.json
+state/oa_thumb_media_id.txt
 *.log
