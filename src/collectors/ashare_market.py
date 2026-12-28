@@ -75,27 +75,27 @@ def fetch_ashare_snapshot() -> dict[str, Any]:
         snapshot["indices"] = _fetch_sina_indices()
         return snapshot
 
-    # 1. Major indices
-    try:
-        df_idx = ak.stock_zh_index_spot_em()
-        if df_idx is not None and not df_idx.empty:
-            filtered = df_idx[df_idx["代码"].isin(TARGET_INDICES.keys())]
-            for _, row in filtered.iterrows():
-                code = str(row["代码"])
-                snapshot["indices"].append(
-                    {
-                        "code": code,
-                        "name": TARGET_INDICES.get(code, str(row["名称"])),
-                        "price": round(float(row["最新价"]), 2),
-                        "change_pct": round(float(row["涨跌幅"]), 2),
-                        "amount_yi": round(float(row.get("成交额", 0)) / 1e8, 1),
-                    }
-                )
-    except Exception as exc:
-        logger.warning("Failed to fetch A-share indices via akshare: %s", exc)
-
+    # 1. Major indices (prefer Sina first for stability on cloud IPs, fallback to akshare)
+    snapshot["indices"] = _fetch_sina_indices()
     if not snapshot["indices"]:
-        snapshot["indices"] = _fetch_sina_indices()
+        try:
+            idx_fn = getattr(ak, "index_zh_spot_em", None) or getattr(ak, "stock_zh_index_spot_em", None)
+            df_idx = idx_fn() if idx_fn else None
+            if df_idx is not None and not df_idx.empty:
+                filtered = df_idx[df_idx["代码"].isin(TARGET_INDICES.keys())]
+                for _, row in filtered.iterrows():
+                    code = str(row["代码"])
+                    snapshot["indices"].append(
+                        {
+                            "code": code,
+                            "name": TARGET_INDICES.get(code, str(row["名称"])),
+                            "price": round(float(row["最新价"]), 2),
+                            "change_pct": round(float(row["涨跌幅"]), 2),
+                            "amount_yi": round(float(row.get("成交额", 0)) / 1e8, 1),
+                        }
+                    )
+        except Exception as exc:
+            logger.warning("Failed to fetch A-share indices via akshare: %s", exc)
 
     # 2. Industry sector performance
     try:

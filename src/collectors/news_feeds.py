@@ -70,36 +70,66 @@ def fetch_rss_news(limit_per_feed: int = 8) -> list[dict[str, Any]]:
 
 
 def fetch_cls_telegraph(limit: int = 20) -> list[dict[str, Any]]:
-    """Fetch Cailianpress (财联社) global telegraph via direct API with akshare fallback."""
+    """Fetch WallstreetCN (华尔街见闻) 7x24 global wire with akshare CLS fallback."""
     items: list[dict[str, Any]] = []
+    # Primary: WallstreetCN public 7x24 global live wire
     try:
         resp = requests.get(
-            "https://www.cls.cn/nodeapi/telegraphList",
-            params={"app": "CailianpressWeb", "os": "web", "sv": "7.7.5", "rn": limit},
+            "https://api-one-wscn.awtmt.com/apiv1/content/lives",
+            params={"channel": "global-channel", "limit": limit},
             headers={"User-Agent": "Mozilla/5.0 (compatible; StockMacroAgent/1.0)"},
-            timeout=6,
+            timeout=8,
         )
         resp.raise_for_status()
-        roll_data = resp.json().get("data", {}).get("roll_data", [])
-        for row in roll_data[:limit]:
+        live_items = resp.json().get("data", {}).get("items", [])
+        for row in live_items[:limit]:
             title = str(row.get("title") or "").strip()
-            content = _clean_html(str(row.get("content") or ""))
+            content = _clean_html(str(row.get("content_text") or row.get("content") or ""))
             display_title = title or content[:80]
             if not display_title:
                 continue
             items.append(
                 {
-                    "id": _make_id("财联社电报", display_title),
-                    "source": "财联社电报",
+                    "id": _make_id("华尔街见闻", display_title),
+                    "source": "华尔街见闻7x24",
                     "category": "domestic_wire",
                     "title": display_title,
-                    "summary": content[:400],
-                    "link": "",
-                    "published": str(row.get("ctime", "")),
+                    "summary": content[:600],
+                    "link": str(row.get("uri") or ""),
+                    "published": str(row.get("display_time", "")),
                 }
             )
     except Exception as exc:
-        logger.warning("CLS telegraph fetch failed: %s", exc)
+        logger.warning("WallstreetCN live wire fetch failed: %s", exc)
+
+    if items:
+        return items
+
+    # Fallback: akshare CLS telegraph
+    try:
+        import akshare as ak
+
+        df = ak.stock_info_global_cls(symbol="全部")
+        if df is not None and not df.empty:
+            for _, row in df.head(limit).iterrows():
+                title = str(row.get("标题", "")).strip()
+                content = str(row.get("内容", "")).strip()
+                display_title = title or content[:80]
+                if not display_title:
+                    continue
+                items.append(
+                    {
+                        "id": _make_id("财联社电报", display_title),
+                        "source": "财联社电报",
+                        "category": "domestic_wire",
+                        "title": display_title,
+                        "summary": content[:600],
+                        "link": "",
+                        "published": f"{row.get('发布日期', '')} {row.get('发布时间', '')}".strip(),
+                    }
+                )
+    except Exception as exc:
+        logger.warning("CLS akshare fallback failed: %s", exc)
 
     return items
 

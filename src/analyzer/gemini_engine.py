@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from datetime import datetime
 from typing import Any
 
@@ -53,11 +54,11 @@ def _build_prompt(
             "source": n["source"],
             "category": n["category"],
             "title": n["title"],
-            "summary": n["summary"][:650],
+            "summary": n["summary"][:500],
             "link": n.get("link", ""),
             "published": n["published"],
         }
-        for n in news_items[:45]
+        for n in news_items[:28]
     ]
 
     schema_hint = """
@@ -143,7 +144,7 @@ def analyze_intelligence(
 
     client = genai.Client(
         api_key=settings.gemini_api_key,
-        http_options=types.HttpOptions(timeout=60000),
+        http_options=types.HttpOptions(api_version="v1beta", timeout=90000),
     )
     prompt = _build_prompt(mode, us_market, ashare_market, news_items)
 
@@ -151,9 +152,11 @@ def analyze_intelligence(
         dict.fromkeys(
             [
                 settings.gemini_model,
-                "gemini-3.1-flash-lite",
                 "gemini-3.5-flash",
+                "gemini-3.1-flash-lite",
+                "gemini-3.6-flash",
                 "gemini-flash-latest",
+                "gemini-flash-lite-latest",
             ]
         )
     )
@@ -161,21 +164,30 @@ def analyze_intelligence(
     last_error: Exception | None = None
     response = None
     for model_name in candidate_models:
-        try:
-            logger.info("Calling Gemini model: %s", model_name)
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=SYSTEM_INSTRUCTION,
-                    response_mime_type="application/json",
-                    temperature=0.3,
-                ),
-            )
+        for attempt in range(2):
+            try:
+                logger.info("Calling Gemini model: %s (attempt %d)", model_name, attempt + 1)
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_INSTRUCTION,
+                        response_mime_type="application/json",
+                        temperature=0.3,
+                    ),
+                )
+                break
+            except Exception as exc:
+                last_error = exc
+                err_str = str(exc)
+                if attempt == 0 and ("503" in err_str or "504" in err_str or "UNAVAILABLE" in err_str):
+                    logger.warning("Gemini model %s transient error (%s); retrying in 4s...", model_name, exc)
+                    time.sleep(4)
+                    continue
+                logger.warning("Gemini model %s failed (%s); trying next fallback.", model_name, exc)
+                break
+        if response is not None:
             break
-        except Exception as exc:
-            logger.warning("Gemini model %s failed (%s); trying next fallback.", model_name, exc)
-            last_error = exc
 
     if response is None:
         raise RuntimeError(f"All Gemini fallback models failed: {last_error}")
