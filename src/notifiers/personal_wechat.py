@@ -1,4 +1,4 @@
-"""Push intelligence reports to Personal WeChat via WxPusher and/or WeCom Webhook."""
+"""Push intelligence reports to Personal WeChat via PushPlus, ServerChan, WxPusher, and/or WeCom."""
 
 from __future__ import annotations
 
@@ -8,6 +8,54 @@ import requests
 from src.config import get_settings
 
 logger = logging.getLogger(__name__)
+
+
+def send_pushplus(title: str, markdown_content: str) -> bool:
+    settings = get_settings()
+    if not settings.pushplus_token:
+        logger.info("PushPlus not configured; skipping.")
+        return False
+
+    payload = {
+        "token": settings.pushplus_token,
+        "title": title[:100],
+        "content": markdown_content,
+        "template": "markdown",
+        "channel": "wechat",
+    }
+    resp = requests.post(
+        "https://www.pushplus.plus/send",
+        json=payload,
+        timeout=15,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    if data.get("code") != 200:
+        raise RuntimeError(f"PushPlus error: {data}")
+    logger.info("PushPlus sent successfully to WeChat.")
+    return True
+
+
+def send_serverchan(title: str, markdown_content: str) -> bool:
+    settings = get_settings()
+    if not settings.serverchan_sendkey:
+        logger.info("ServerChan not configured; skipping.")
+        return False
+
+    resp = requests.post(
+        f"https://sctapi.ftqq.com/{settings.serverchan_sendkey}.send",
+        data={
+            "title": title[:100],
+            "desp": markdown_content,
+        },
+        timeout=15,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    if data.get("code") != 0:
+        raise RuntimeError(f"ServerChan error: {data}")
+    logger.info("ServerChan sent successfully to WeChat.")
+    return True
 
 
 def send_wxpusher(title: str, markdown_content: str, url: str = "") -> bool:
@@ -65,7 +113,22 @@ def send_wecom_webhook(markdown_content: str) -> bool:
 
 def notify_personal_wechat(title: str, markdown_content: str) -> dict[str, bool]:
     settings = get_settings()
-    results = {"wxpusher": False, "wecom": False}
+    results = {
+        "pushplus": False,
+        "serverchan": False,
+        "wxpusher": False,
+        "wecom": False,
+    }
+
+    try:
+        results["pushplus"] = send_pushplus(title, markdown_content)
+    except Exception as exc:
+        logger.error("PushPlus send failed: %s", exc)
+
+    try:
+        results["serverchan"] = send_serverchan(title, markdown_content)
+    except Exception as exc:
+        logger.error("ServerChan send failed: %s", exc)
 
     try:
         results["wxpusher"] = send_wxpusher(title, markdown_content, url=settings.dashboard_url)

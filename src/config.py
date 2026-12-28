@@ -66,6 +66,8 @@ class Settings:
     gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", "").strip())
     gemini_model: str = field(default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip())
 
+    pushplus_token: str = field(default_factory=lambda: os.getenv("PUSHPLUS_TOKEN", "").strip())
+    serverchan_sendkey: str = field(default_factory=lambda: os.getenv("SERVERCHAN_SENDKEY", "").strip())
     wxpusher_app_token: str = field(default_factory=lambda: os.getenv("WXPUSHER_APP_TOKEN", "").strip())
     wxpusher_uids: list[str] = field(
         default_factory=lambda: [
