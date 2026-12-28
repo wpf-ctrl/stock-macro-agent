@@ -57,7 +57,7 @@ def push_to_oa_draft(title: str, digest: str, html_content: str) -> bool:
         "articles": [
             {
                 "title": title[:64],
-                "author": "宏观情报Agent",
+                "author": "晨昏守灯人",
                 "digest": digest[:120],
                 "content": html_content,
                 "thumb_media_id": settings.wechat_oa_thumb_media_id,

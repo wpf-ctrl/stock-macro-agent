@@ -80,7 +80,7 @@ def format_personal_wechat_markdown(
         lines.extend(["### 🎯 策略与风控", outlook, ""])
 
     if settings.dashboard_url:
-        lines.append(f"🔗 [点击打开交互式宏观情报看板]({settings.dashboard_url})")
+        lines.append(f"🗼 [点击打开「晨昏守灯人」宏观情报看板]({settings.dashboard_url})")
 
     return "\n".join(lines)
 
@@ -167,7 +167,7 @@ def format_wechat_oa_html(
         f"""
         <div style="text-align:center;margin:18px 0 6px 0;">
           <a href="{html.escape(settings.dashboard_url)}" style="display:inline-block;padding:10px 22px;background:#4f46e5;color:#ffffff;font-size:14px;font-weight:600;border-radius:8px;text-decoration:none;">
-            📡 打开交互式宏观情报看板 ↗
+            🗼 打开「晨昏守灯人」交互式情报看板 ↗
           </a>
         </div>
         """
@@ -178,7 +178,7 @@ def format_wechat_oa_html(
     return f"""
     <section style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;max-width:680px;margin:0 auto;padding:12px;color:#0f172a;background:#ffffff;">
       <section style="padding:16px;background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:12px;margin-bottom:16px;color:#ffffff;">
-        <div style="font-size:12px;opacity:0.85;margin-bottom:6px;">{now_str} BJT ｜ 市场温度：{temp}</div>
+        <div style="font-size:12px;opacity:0.85;margin-bottom:6px;">🗼 晨昏守灯人 ｜ {now_str} BJT ｜ 市场温度：{temp}</div>
         <div style="font-size:18px;font-weight:700;margin-bottom:10px;">{title}</div>
         <div style="font-size:14px;line-height:1.7;color:#e0e7ff;"><strong>⚡ 核心结论：</strong>{conclusion}</div>
       </section>
@@ -197,6 +197,6 @@ def format_wechat_oa_html(
         <p style="margin:0;font-size:14px;line-height:1.7;color:#78350f;">{outlook}</p>
       </section>
       {dashboard_btn}
-      <p style="font-size:11px;color:#94a3b8;margin-top:16px;text-align:center;">由 Stock Macro Agent 自动采集全球公开数据与核心KOL一手动态生成，仅供投研参考。</p>
+      <p style="font-size:11px;color:#94a3b8;margin-top:16px;text-align:center;">晨昏守灯人 · 晨观大洋风云，昏复今日主线｜以上内容由 AI 结合全球公开数据与核心一手动态自动生成，仅供投研参考。</p>
     </section>
     """.strip()

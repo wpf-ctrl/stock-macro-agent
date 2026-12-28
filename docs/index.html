@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>宏观股票情报看板 · Stock Macro Agent</title>
+  <title>晨昏守灯人 · 全球宏观与产业情报看板</title>
+  <link rel="icon" href="./assets/avatar.jpg" type="image/jpeg" />
   <style>
     :root {
       --bg: #0b0f19;
@@ -30,6 +31,8 @@
       gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
     }
     h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(246,196,83,0.45); }
     .meta { font-size: 13px; color: var(--muted); }
     select {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
@@ -85,9 +88,12 @@
 <body>
   <div class="container">
     <header>
-      <div>
-        <h1>📡 宏观股票情报看板</h1>
-        <div class="meta" id="metaLine">加载中...</div>
+      <div class="brand">
+        <img class="brand-avatar" src="./assets/avatar.jpg" alt="晨昏守灯人" />
+        <div>
+          <h1>晨昏守灯人</h1>
+          <div class="meta" id="metaLine">加载中...</div>
+        </div>
       </div>
       <div>
         <select id="historySelect"></select>

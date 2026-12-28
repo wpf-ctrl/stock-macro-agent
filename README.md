@@ -1,6 +1,8 @@
-# 📡 Stock Macro Agent — 宏观股票情报系统
+# 🗼 晨昏守灯人（Stock Macro Agent）
 
-基于 **Gemini API + GitHub Actions + 微信双端推送 + GitHub Pages 看板** 的全自动宏观与硬科技产业情报系统（Top-down 视角，强迫输出“利好 / 利空 + 传导逻辑 + 美股/A股受影响板块”）。
+> 晨观大洋风云，昏复今日主线。
+
+基于 **Gemini API + TwexAPI (`@KZG6886`) + GitHub Actions + Bark / QQ邮箱 / 微信推送 + GitHub Pages 看板** 的全自动宏观与硬科技产业情报系统。
 
 ## 1. 核心调度时间表（北京时间 UTC+8）
 

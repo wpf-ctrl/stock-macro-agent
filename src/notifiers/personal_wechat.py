@@ -31,13 +31,14 @@ def send_bark(title: str, body: str, url: str = "", is_urgent: bool = False) -> 
         return False
 
     payload = {
-        "title": title[:80],
+        "title": f"🗼 晨昏守灯人｜{title}"[:80],
         "body": body[:450],
-        "group": "StockMacroAgent",
+        "group": "晨昏守灯人",
         "level": "timeSensitive" if is_urgent else "active",
     }
     if url:
         payload["url"] = url
+        payload["icon"] = f"{url.rstrip('/')}/assets/avatar.jpg"
 
     success_count = 0
     for idx, raw in enumerate(settings.bark_urls, start=1):
@@ -68,8 +69,8 @@ def send_email_html(title: str, html_content: str, fallback_text: str = "") -> b
     recipients = settings.email_to or [settings.smtp_email]
     body = html_content or f"<pre>{fallback_text}</pre>"
     msg = MIMEText(body, "html", "utf-8")
-    msg["Subject"] = Header(f"📡 {title}", "utf-8")
-    msg["From"] = formataddr(("Stock Macro Agent", settings.smtp_email))
+    msg["Subject"] = Header(f"🗼 晨昏守灯人｜{title}", "utf-8")
+    msg["From"] = formataddr((str(Header("晨昏守灯人", "utf-8")), settings.smtp_email))
     msg["To"] = ", ".join(recipients)
 
     with smtplib.SMTP_SSL(settings.smtp_host, settings.smtp_port, timeout=20) as server:
