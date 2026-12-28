@@ -58,7 +58,7 @@ def _build_prompt(
             "link": n.get("link", ""),
             "published": n["published"],
         }
-        for n in news_items[:28]
+        for n in news_items[:32]
     ]
 
     schema_hint = """

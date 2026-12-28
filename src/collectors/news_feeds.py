@@ -15,6 +15,13 @@ from src.config import DEFAULT_RSS_FEEDS, get_settings
 
 logger = logging.getLogger(__name__)
 
+X_RSS_MIRRORS: tuple[str, ...] = (
+    "https://rsshub.app/twitter/user/{handle}",
+    "https://xcancel.com/{handle}/rss",
+    "https://nitter.poast.org/{handle}/rss",
+    "https://nitter.privacydev.net/{handle}/rss",
+)
+
 
 def _clean_html(raw: str) -> str:
     if not raw:
@@ -134,8 +141,80 @@ def fetch_cls_telegraph(limit: int = 20) -> list[dict[str, Any]]:
     return items
 
 
-def collect_all_news(limit_per_feed: int = 8, cls_limit: int = 20) -> list[dict[str, Any]]:
-    """Combine overseas RSS feeds and domestic CLS breaking wires."""
+def fetch_kol_x_feeds(limit_per_handle: int = 6) -> list[dict[str, Any]]:
+    """Fetch X/Twitter KOL updates (e.g. @KZG6886) via public RSS mirrors with multi-mirror fallback."""
+    settings = get_settings()
+    items: list[dict[str, Any]] = []
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; StockMacroAgent/1.0)"}
+
+    for handle in settings.kol_x_handles:
+        fetched = False
+        for tmpl in X_RSS_MIRRORS:
+            url = tmpl.format(handle=handle)
+            try:
+                resp = requests.get(url, headers=headers, timeout=6)
+                resp.raise_for_status()
+                parsed = feedparser.parse(resp.content)
+                if not parsed.entries:
+                    continue
+                for entry in parsed.entries[:limit_per_handle]:
+                    title = _clean_html(getattr(entry, "title", ""))
+                    summary = _clean_html(getattr(entry, "summary", "") or getattr(entry, "description", ""))
+                    link = getattr(entry, "link", "") or f"https://x.com/{handle}"
+                    published = getattr(entry, "published", "") or datetime.now(timezone.utc).isoformat()
+                    if not title and not summary:
+                        continue
+                    items.append(
+                        {
+                            "id": _make_id(f"X@{handle}", title or summary[:80]),
+                            "source": f"X @{handle} (KOL)",
+                            "category": "kol",
+                            "title": title or summary[:80],
+                            "summary": summary or title,
+                            "link": link,
+                            "published": published,
+                        }
+                    )
+                logger.info("Fetched %d posts for X @%s via %s", min(len(parsed.entries), limit_per_handle), handle, url)
+                fetched = True
+                break
+            except Exception as exc:
+                logger.debug("X mirror %s failed for @%s: %s", url, handle, exc)
+        if not fetched:
+            logger.warning("All X RSS mirrors unavailable for @%s; continuing with other feeds.", handle)
+
+    return items
+
+
+def _interleave_by_source(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Round-robin items across sources so KOL, research, semiconductor, and macro feeds are evenly represented."""
+    buckets: dict[str, list[dict[str, Any]]] = {}
+    for item in items:
+        buckets.setdefault(item["source"], []).append(item)
+
+    ordered: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    while buckets:
+        empty_keys: list[str] = []
+        for src, bucket in list(buckets.items()):
+            if not bucket:
+                empty_keys.append(src)
+                continue
+            item = bucket.pop(0)
+            if item["id"] not in seen_ids:
+                seen_ids.add(item["id"])
+                ordered.append(item)
+            if not bucket:
+                empty_keys.append(src)
+        for k in empty_keys:
+            buckets.pop(k, None)
+    return ordered
+
+
+def collect_all_news(limit_per_feed: int = 6, cls_limit: int = 12) -> list[dict[str, Any]]:
+    """Combine KOL X feeds, overseas/Google News RSS feeds, and WallstreetCN/CLS wires."""
+    kol_items = fetch_kol_x_feeds(limit_per_handle=6)
     rss_items = fetch_rss_news(limit_per_feed=limit_per_feed)
-    cls_items = fetch_cls_telegraph(limit=cls_limit)
-    return rss_items + cls_items
+    wire_items = fetch_cls_telegraph(limit=cls_limit)
+    # Put KOL items first, then round-robin all remaining sources evenly
+    return _interleave_by_source(kol_items + wire_items + rss_items)

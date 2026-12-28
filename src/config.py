@@ -32,7 +32,10 @@ US_MARKET_TICKERS: dict[str, str] = {
     "DX-Y.NYB": "美元指数 (DXY)",
 }
 
-# Overseas & supply-chain RSS feeds
+# X (Twitter) KOL handles to track via public RSS mirrors
+DEFAULT_KOL_X_HANDLES: list[str] = ["KZG6886"]
+
+# Overseas, Wall St research, supply-chain & Google News topical RSS feeds
 DEFAULT_RSS_FEEDS: list[dict[str, str]] = [
     {"name": "CNBC Top News", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114", "category": "macro"},
     {"name": "CNBC Tech", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910", "category": "tech"},
@@ -40,6 +43,21 @@ DEFAULT_RSS_FEEDS: list[dict[str, str]] = [
     {"name": "TechCrunch", "url": "https://techcrunch.com/feed/", "category": "tech"},
     {"name": "Semiconductor Engineering", "url": "https://semiengineering.com/feed/", "category": "semiconductor"},
     {"name": "Federal Reserve", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "category": "central_bank"},
+    {
+        "name": "Google News · 华尔街大行研报",
+        "url": "https://news.google.com/rss/search?q=(%22Goldman+Sachs%22+OR+%22Morgan+Stanley%22+OR+%22JPMorgan%22)+(stocks+OR+semiconductor+OR+AI+OR+Fed)+when:2d&hl=en-US&gl=US&ceid=US:en",
+        "category": "research",
+    },
+    {
+        "name": "Google News · 存储芯片与AI算力链",
+        "url": "https://news.google.com/rss/search?q=(TrendForce+OR+HBM+OR+DRAM+OR+NAND+OR+%22SK+Hynix%22+OR+Micron+OR+TSMC+OR+NVIDIA)+when:2d&hl=en-US&gl=US&ceid=US:en",
+        "category": "semiconductor",
+    },
+    {
+        "name": "Google News · 中文宏观与半导体热词",
+        "url": "https://news.google.com/rss/search?q=(%22%E5%8F%A3%E7%BD%A9%E5%93%A5%22+OR+%22%E5%AD%98%E5%82%A8%E8%8A%AF%E7%89%87%22+OR+%22%E7%BE%8E%E8%81%94%E5%82%A8%22+OR+%22%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%22)+when:2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "category": "macro_cn",
+    },
 ]
 
 
@@ -62,6 +80,13 @@ class Settings:
     wechat_oa_thumb_media_id: str = field(default_factory=lambda: os.getenv("WECHAT_OA_THUMB_MEDIA_ID", "").strip())
 
     dashboard_url: str = field(default_factory=lambda: os.getenv("DASHBOARD_URL", "").strip())
+    kol_x_handles: list[str] = field(
+        default_factory=lambda: [
+            h.strip().lstrip("@")
+            for h in os.getenv("KOL_X_HANDLES", ",".join(DEFAULT_KOL_X_HANDLES)).split(",")
+            if h.strip()
+        ]
+    )
     custom_kol_rss_urls: list[str] = field(
         default_factory=lambda: [
             u.strip() for u in os.getenv("CUSTOM_KOL_RSS_URLS", "").split(",") if u.strip()

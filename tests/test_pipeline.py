@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 # Provide minimal stubs for optional third-party packages if not installed locally
-for mod_name in ("yfinance", "feedparser", "bs4", "dotenv", "pytz", "google", "google.genai"):
+for mod_name in ("requests", "yfinance", "feedparser", "bs4", "dotenv", "pytz", "google", "google.genai"):
     if mod_name not in sys.modules:
         sys.modules[mod_name] = types.ModuleType(mod_name)
 
@@ -25,12 +25,23 @@ if not hasattr(sys.modules["google.genai"], "types"):
     sys.modules["google.genai"].types = types.ModuleType("types")
     sys.modules["google.genai"].Client = object
 
+from src.collectors.news_feeds import _interleave_by_source
 from src.config import DATA_DIR, OUTPUT_DIR
 from src.renderers.dashboard import update_dashboard_data
 from src.renderers.formatter import format_personal_wechat_markdown, format_wechat_oa_html
 
 
 class TestMacroPipeline(unittest.TestCase):
+    def test_interleave_by_source(self) -> None:
+        items = [
+            {"id": "1", "source": "A"},
+            {"id": "2", "source": "A"},
+            {"id": "3", "source": "B"},
+            {"id": "4", "source": "C"},
+        ]
+        result = _interleave_by_source(items)
+        self.assertEqual([r["id"] for r in result], ["1", "3", "4", "2"])
+
     def test_formatters_and_dashboard(self) -> None:
         analysis = {
             "report_title": "美股硬科技早报测试",
