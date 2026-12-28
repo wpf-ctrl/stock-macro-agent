@@ -40,6 +40,7 @@ class TestMacroPipeline(unittest.TestCase):
             "signals": [
                 {
                     "event_summary": "英伟达数据中心指引超预期",
+                    "event_details": "英伟达财报显示单季数据中心营收超预期，管理层明确下一代架构将于本季度起量产交付。",
                     "sentiment": "🔴 利好",
                     "impact_level": "S",
                     "transmission_logic": "算力资本开支扩张带动光模块与存储需求。",
@@ -47,6 +48,8 @@ class TestMacroPipeline(unittest.TestCase):
                         "us": ["AI算力", "半导体"],
                         "a_share": ["光模块", "存储芯片"],
                     },
+                    "source_name": "CNBC Tech",
+                    "source_url": "https://www.cnbc.com/example",
                 }
             ],
             "strategy_outlook": "聚焦算力与存储主线。",
@@ -63,11 +66,14 @@ class TestMacroPipeline(unittest.TestCase):
 
         md = format_personal_wechat_markdown("morning_us", analysis, us_market, ashare_market)
         self.assertIn("美股硬科技早报测试", md)
+        self.assertIn("事件细节", md)
+        self.assertIn("https://www.cnbc.com/example", md)
         self.assertIn("🔴 利好", md)
         self.assertIn("光模块", md)
 
         html_out = format_wechat_oa_html(analysis, us_market, ashare_market)
         self.assertIn("60秒核心结论", html_out)
+        self.assertIn("事件细节", html_out)
         self.assertIn("英伟达数据中心指引超预期", html_out)
 
         update_dashboard_data("morning_us", analysis, us_market, ashare_market, news_count=12)

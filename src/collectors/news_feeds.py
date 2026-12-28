@@ -20,7 +20,7 @@ def _clean_html(raw: str) -> str:
     if not raw:
         return ""
     text = BeautifulSoup(raw, "lxml").get_text(" ", strip=True)
-    return " ".join(text.split())[:400]
+    return " ".join(text.split())[:800]
 
 
 def _make_id(source: str, title: str) -> str:
@@ -44,7 +44,10 @@ def fetch_rss_news(limit_per_feed: int = 8) -> list[dict[str, Any]]:
             parsed = feedparser.parse(resp.content)
             for entry in parsed.entries[:limit_per_feed]:
                 title = _clean_html(getattr(entry, "title", ""))
-                summary = _clean_html(getattr(entry, "summary", "") or getattr(entry, "description", ""))
+                content_list = getattr(entry, "content", None) or []
+                full_content = content_list[0].get("value", "") if content_list else ""
+                raw_body = full_content or getattr(entry, "summary", "") or getattr(entry, "description", "")
+                summary = _clean_html(raw_body)
                 link = getattr(entry, "link", "")
                 published = getattr(entry, "published", "") or datetime.now(timezone.utc).isoformat()
                 if not title:

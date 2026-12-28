@@ -51,23 +51,30 @@ def format_personal_wechat_markdown(
         lines.append("")
 
     if signals:
-        lines.append("### 📊 利好 / 利空传导拆解")
+        lines.append("### 📊 利好 / 利空深度拆解")
         for idx, sig in enumerate(signals, start=1):
             sentiment = sig.get("sentiment", "🟡 中性分化")
             level = sig.get("impact_level", "B")
             summary = sig.get("event_summary", "")
+            details = sig.get("event_details", "")
             logic = sig.get("transmission_logic", "")
             sectors = sig.get("affected_sectors", {})
             us_sec = "、".join(sectors.get("us", [])) or "无"
             a_sec = "、".join(sectors.get("a_share", [])) or "无"
-            lines.extend(
-                [
-                    f"**{idx}. [{level}级] {sentiment}｜{summary}**",
-                    f"- 传导：{logic}",
-                    f"- 板块：美股({us_sec}) ｜ A股({a_sec})",
-                    "",
-                ]
-            )
+            source_name = sig.get("source_name", "")
+            source_url = sig.get("source_url", "")
+
+            lines.append(f"**{idx}. [{level}级] {sentiment}｜{summary}**")
+            if details:
+                lines.append(f"- **事件细节**：{details}")
+            lines.append(f"- **传导分析**：{logic}")
+            lines.append(f"- **受影响板块**：美股({us_sec}) ｜ A股({a_sec})")
+            if source_url:
+                label = source_name or "查看原文"
+                lines.append(f"- 来源：[{label}]({source_url})")
+            elif source_name:
+                lines.append(f"- 来源：{source_name}")
+            lines.append("")
 
     if outlook:
         lines.extend(["### 🎯 策略与风控", outlook, ""])
@@ -97,10 +104,23 @@ def format_wechat_oa_html(
         badge_color = "#d93025" if "利好" in sentiment else ("#188038" if "利空" in sentiment else "#b06000")
         level = html.escape(sig.get("impact_level", "B"))
         summary = html.escape(sig.get("event_summary", ""))
+        details = html.escape(sig.get("event_details", ""))
         logic = html.escape(sig.get("transmission_logic", ""))
         sectors = sig.get("affected_sectors", {})
         us_sec = html.escape("、".join(sectors.get("us", [])) or "无")
         a_sec = html.escape("、".join(sectors.get("a_share", [])) or "无")
+        source_name = html.escape(sig.get("source_name", ""))
+        details_html = (
+            f'<p style="margin:0 0 8px 0;font-size:14px;line-height:1.65;color:#1f2937;">'
+            f"<strong>📰 事件细节：</strong>{details}</p>"
+            if details
+            else ""
+        )
+        source_html = (
+            f'<p style="margin:6px 0 0 0;font-size:12px;color:#6b7280;">来源：{source_name}</p>'
+            if source_name
+            else ""
+        )
 
         signal_blocks.append(
             f"""
@@ -108,12 +128,14 @@ def format_wechat_oa_html(
               <p style="margin:0 0 8px 0;font-size:15px;font-weight:bold;color:#1f2937;">
                 {idx}. <span style="color:{badge_color};">[{level}级] {html.escape(sentiment)}</span> · {summary}
               </p>
-              <p style="margin:0 0 6px 0;font-size:14px;line-height:1.6;color:#374151;">
-                <strong>传导逻辑：</strong>{logic}
+              {details_html}
+              <p style="margin:0 0 6px 0;font-size:14px;line-height:1.65;color:#374151;">
+                <strong>🧠 传导分析：</strong>{logic}
               </p>
               <p style="margin:0;font-size:13px;color:#4b5563;">
                 <strong>受影响板块：</strong>美股（{us_sec}）｜ A股（{a_sec}）
               </p>
+              {source_html}
             </section>
             """
         )

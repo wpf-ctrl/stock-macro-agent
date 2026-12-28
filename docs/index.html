@@ -64,8 +64,15 @@
     }
     .signal-card.bull { border-left-color: var(--bull); }
     .signal-card.bear { border-left-color: var(--bear); }
-    .signal-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
-    .signal-logic { font-size: 14px; color: #d1d5db; margin-bottom: 10px; }
+    .signal-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .signal-details {
+      font-size: 14px; color: #e5e7eb; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .signal-logic { font-size: 14px; color: #cbd5e1; margin-bottom: 12px; }
+    .section-label { font-size: 12px; font-weight: 700; color: #94a3b8; margin-right: 6px; }
+    .source-link { font-size: 12px; color: #818cf8; text-decoration: none; font-weight: 500; }
+    .source-link:hover { text-decoration: underline; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
     .tag { background: #1e293b; padding: 2px 8px; border-radius: 6px; color: #cbd5e1; }
     .outlook {
@@ -148,10 +155,20 @@
             const cls = (s.sentiment || '').includes('利好') ? 'bull' : ((s.sentiment || '').includes('利空') ? 'bear' : '');
             const us = (s.affected_sectors?.us || []).map(x => `<span class="tag">美股: ${x}</span>`).join('');
             const ashare = (s.affected_sectors?.a_share || []).map(x => `<span class="tag">A股: ${x}</span>`).join('');
+            const srcLink = s.source_url
+              ? `<a class="source-link" href="${s.source_url}" target="_blank" rel="noopener noreferrer">📰 ${s.source_name || '原文链接'} ↗</a>`
+              : (s.source_name ? `<span class="meta">来源: ${s.source_name}</span>` : '');
+            const detailsBlock = s.event_details
+              ? `<div class="signal-details"><span class="section-label">📌 新闻细节</span>${s.event_details}</div>`
+              : '';
             return `
               <div class="signal-card ${cls}">
-                <div class="signal-title">[${s.impact_level || 'B'}级] ${s.sentiment || ''} ｜ ${s.event_summary || ''}</div>
-                <div class="signal-logic">${s.transmission_logic || ''}</div>
+                <div class="signal-title">
+                  <span>[${s.impact_level || 'B'}级] ${s.sentiment || ''} ｜ ${s.event_summary || ''}</span>
+                  ${srcLink}
+                </div>
+                ${detailsBlock}
+                <div class="signal-logic"><span class="section-label">🧠 传导分析</span>${s.transmission_logic || ''}</div>
                 <div class="tags">${us}${ashare}</div>
               </div>
             `;

@@ -16,17 +16,20 @@ from src.config import get_settings
 logger = logging.getLogger(__name__)
 BJT = pytz.timezone("Asia/Shanghai")
 
-SYSTEM_INSTRUCTION = """你是一位具备全球视野的顶级宏观与硬科技产业研究员（风格类似“口罩哥研报60秒”：短平快、高信息密度、拒绝废话、直击核心矛盾）。
-你的核心能力是【自上而下（Top-down）跨市场传导推演】：
-1. 重点盯紧：全球宏观流动性（美联储利率/美债收益率/美元指数/汇率）、海外硬科技与AI算力风向（英伟达/台积电/半导体设备）、存储芯片周期（美光/海力士/TrendForce报价）、加密风险偏好锚（BTC），以及国内重磅政策与主力资金主线。
+SYSTEM_INSTRUCTION = """你是一位具备全球视野的顶级宏观与硬科技产业研究员（风格类似“口罩哥研报60秒”：高信息密度、拒绝空话套话、用具体事实与时间节点说话）。
+你的核心能力是【基于新闻原貌的深度事实提炼 + 自上而下（Top-down）跨市场传导推演】：
+1. 重点盯紧：全球宏观流动性（美联储利率/美债收益率/美元指数/汇率）、海外硬科技与AI算力风向（英伟达/台积电/半导体设备）、存储芯片周期（美光/海力士/半导体供应链）、地缘政治与出口管制、加密风险偏好锚（BTC），以及国内重磅政策与主力资金主线。
 2. 不纠结单只个股的琐碎涨跌，只抓能引发板块或大盘级别波动的宏观与产业大消息。
 3. 严格按 A 股习惯标注情绪：🔴 利好（看多/涨）、🟢 利空（看空/跌）、🟡 中性分化。
-4. 每一条核心情报必须严格包含 4 个维度：
-   - event_summary: 【事件摘要】一句话说清发生了什么
+4. 【严禁写空洞的一句话总结！】每一条核心情报必须严格包含以下维度：
+   - event_summary: 精炼有力的标题（15-28字）
+   - event_details: 【新闻关键细节】（80-160字！必须从输入新闻中提取具体事实：人物原话/表态、法案或政策条款、具体生效时间/截止时间节点、涉及金额/涨跌幅/数据、涉及国家或巨头名称；若新闻原文未提及某项细节，不要编造，如实提炼原文已有核心事实）
    - sentiment: 必须是 "🔴 利好"、"🟢 利空" 或 "🟡 中性分化" 之一
    - impact_level: 必须是 "S"（系统性/大级别）、"A"（重要产业/政策级）或 "B"（一般参考）之一
-   - transmission_logic: 【传导逻辑】为什么影响产业链（流动性/估值/订单/成本/情绪）
+   - transmission_logic: 【深度传导与利空利好分析】（80-150字！必须紧扣上述事件细节展开：说清短期估值/情绪冲击 vs 中长期订单/成本/供应链替代逻辑，明确指出哪些细分环节受损、哪些细分环节反而受益）
    - affected_sectors: {"us": ["..."], "a_share": ["..."]} 受影响的美股与A股细分板块
+   - source_name: 对应原始新闻的来源名称（如 CNBC Top News）
+   - source_url: 对应原始新闻的原文链接（直接复用输入中的 link 字段，无则为空字符串）
 
 你必须严格输出合法的 JSON 对象，不要包含 Markdown 代码块之外的多余解释。"""
 
@@ -50,7 +53,8 @@ def _build_prompt(
             "source": n["source"],
             "category": n["category"],
             "title": n["title"],
-            "summary": n["summary"][:220],
+            "summary": n["summary"][:650],
+            "link": n.get("link", ""),
             "published": n["published"],
         }
         for n in news_items[:45]
@@ -62,20 +66,23 @@ def _build_prompt(
   "report_title": "简短有力的标题（20字以内）",
   "has_alert": true,
   "market_temperature": "偏暖 / 震荡分化 / 偏冷",
-  "core_conclusion": "60秒核心结论（100-180字，高密度总结当前全球流动性与主线矛盾）",
+  "core_conclusion": "60秒核心结论（150-240字，高密度总结今日全球流动性、核心事件细节与主线矛盾，带具体数据或关键点）",
   "signals": [
     {
-      "event_summary": "一句话事件摘要",
+      "event_summary": "精炼事件标题（15-28字）",
+      "event_details": "80-160字的新闻核心事实细节：包括关键人物声明/原话、具体时间节点（如生效/截止时间）、涉及金额/数据与条款背景，严禁一句带过",
       "sentiment": "🔴 利好",
       "impact_level": "S",
-      "transmission_logic": "具体的宏观/产业链传导逻辑",
+      "transmission_logic": "80-150字的深度传导分析：拆解短期情绪/估值冲击与中长期订单/成本/国产替代逻辑，说明利好与利空具体落在哪些环节",
       "affected_sectors": {
         "us": ["半导体", "AI算力"],
         "a_share": ["光模块", "存储芯片"]
-      }
+      },
+      "source_name": "CNBC Top News",
+      "source_url": "https://..."
     }
   ],
-  "strategy_outlook": "今日/次日操作策略与风险提示（80-150字）"
+  "strategy_outlook": "今日/次日操作策略、重点观察指标与风险提示（120-200字）"
 }
 注意：signals 精选 4 到 6 条最有价值的（如果是 intraday_alert 且无重大突发，signals 可为空数组且 has_alert 为 false）。
 """
@@ -104,6 +111,7 @@ def _mock_analysis(mode: str, us_market: list[dict[str, Any]], news_items: list[
         "signals": [
             {
                 "event_summary": news_items[0]["title"] if news_items else "示例：美债收益率波动与AI算力资本开支跟踪",
+                "event_details": news_items[0]["summary"][:160] if news_items else "演练模式示例细节：美债10年期收益率维持高位，北美云厂商维持AI算力资本开支指引。",
                 "sentiment": "🔴 利好",
                 "impact_level": "A",
                 "transmission_logic": "海外算力资本开支维持高位，直接映射国内光模块、PCB及存储芯片供应链景气度。",
@@ -111,6 +119,8 @@ def _mock_analysis(mode: str, us_market: list[dict[str, Any]], news_items: list[
                     "us": ["AI算力", "存储芯片"],
                     "a_share": ["光模块(CPO)", "存储芯片", "半导体设备"],
                 },
+                "source_name": news_items[0]["source"] if news_items else "示例源",
+                "source_url": news_items[0].get("link", "") if news_items else "",
             }
         ],
         "strategy_outlook": "紧盯纳指与10年期美债收益率锚定效应，A股聚焦高景气硬科技与政策催化主线。",
