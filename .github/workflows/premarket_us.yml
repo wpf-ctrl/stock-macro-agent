@@ -1,9 +1,7 @@
-name: US Premarket Brief (21:00 BJT)
+name: US Premarket Brief (Manual Only)
 
 on:
-  schedule:
-    # 21:00 BJT (UTC+8) Mon-Fri = 13:00 UTC Mon-Fri
-    - cron: '0 13 * * 1-5'
+  # Automatic schedule disabled per user preference (only 06:15 & 16:00 active)
   workflow_dispatch:
 
 permissions:
