@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from pathlib import Path
 
@@ -105,6 +106,17 @@ def ensure_cover_media_id(
     return media_id
 
 
+def _truncate_utf8_bytes(text: str, max_bytes: int) -> str:
+    """Truncate text cleanly so its UTF-8 byte length does not exceed max_bytes."""
+    raw = text.strip()
+    if len(raw.encode("utf-8")) <= max_bytes:
+        return raw
+    trimmed = raw
+    while trimmed and len((trimmed + "…").encode("utf-8")) > max_bytes:
+        trimmed = trimmed[:-1]
+    return (trimmed + "…") if trimmed else ""
+
+
 def push_to_oa_draft(
     title: str,
     digest: str,
@@ -134,9 +146,9 @@ def push_to_oa_draft(
     draft_payload = {
         "articles": [
             {
-                "title": title[:64],
+                "title": _truncate_utf8_bytes(title, 60),
                 "author": "晨昏守灯人",
-                "digest": digest[:120],
+                "digest": _truncate_utf8_bytes(digest, 114),
                 "content": html_content,
                 "thumb_media_id": thumb_media_id,
                 "need_open_comment": 0,
@@ -147,7 +159,8 @@ def push_to_oa_draft(
     draft_resp = session.post(
         f"{base_api}/cgi-bin/draft/add",
         params={"access_token": access_token},
-        json=draft_payload,
+        data=json.dumps(draft_payload, ensure_ascii=False).encode("utf-8"),
+        headers={"Content-Type": "application/json; charset=utf-8"},
         timeout=20,
     )
     draft_resp.raise_for_status()
