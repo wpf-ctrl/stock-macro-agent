@@ -80,6 +80,8 @@ class Settings:
     wechat_oa_thumb_media_id: str = field(default_factory=lambda: os.getenv("WECHAT_OA_THUMB_MEDIA_ID", "").strip())
 
     dashboard_url: str = field(default_factory=lambda: os.getenv("DASHBOARD_URL", "").strip())
+    x_bearer_token: str = field(default_factory=lambda: os.getenv("X_BEARER_TOKEN", "").strip())
+    twitterapi_io_key: str = field(default_factory=lambda: os.getenv("TWITTERAPI_IO_KEY", "").strip())
     kol_x_handles: list[str] = field(
         default_factory=lambda: [
             h.strip().lstrip("@")

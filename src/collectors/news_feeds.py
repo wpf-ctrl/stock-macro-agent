@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
+import re
 from datetime import datetime, timezone
 from typing import Any
 
@@ -141,47 +143,201 @@ def fetch_cls_telegraph(limit: int = 20) -> list[dict[str, Any]]:
     return items
 
 
-def fetch_kol_x_feeds(limit_per_handle: int = 6) -> list[dict[str, Any]]:
-    """Fetch X/Twitter KOL updates (e.g. @KZG6886) via public RSS mirrors with multi-mirror fallback."""
+def _fetch_x_via_official_api(handle: str, bearer_token: str, limit: int) -> list[dict[str, Any]]:
+    headers = {"Authorization": f"Bearer {bearer_token}"}
+    user_resp = requests.get(
+        f"https://api.x.com/2/users/by/username/{handle}",
+        headers=headers,
+        timeout=8,
+    )
+    user_resp.raise_for_status()
+    user_id = user_resp.json().get("data", {}).get("id")
+    if not user_id:
+        return []
+
+    tw_resp = requests.get(
+        f"https://api.x.com/2/users/{user_id}/tweets",
+        headers=headers,
+        params={
+            "max_results": max(5, min(limit, 20)),
+            "tweet.fields": "created_at,text",
+            "exclude": "replies",
+        },
+        timeout=8,
+    )
+    tw_resp.raise_for_status()
+    items: list[dict[str, Any]] = []
+    for tw in tw_resp.json().get("data", [])[:limit]:
+        text = " ".join(str(tw.get("text", "")).split())
+        if not text:
+            continue
+        tw_id = tw.get("id", "")
+        items.append(
+            {
+                "id": _make_id(f"X@{handle}", tw_id or text[:80]),
+                "source": f"X @{handle} (核心KOL一手推文)",
+                "category": "kol",
+                "title": text[:80],
+                "summary": text[:800],
+                "link": f"https://x.com/{handle}/status/{tw_id}" if tw_id else f"https://x.com/{handle}",
+                "published": str(tw.get("created_at", "")),
+            }
+        )
+    return items
+
+
+def _fetch_x_via_twitterapi_io(handle: str, api_key: str, limit: int) -> list[dict[str, Any]]:
+    resp = requests.get(
+        "https://api.twitterapi.io/twitter/user/last_tweets",
+        headers={"X-API-Key": api_key},
+        params={"userName": handle},
+        timeout=10,
+    )
+    resp.raise_for_status()
+    tweets = resp.json().get("data", {}).get("tweets") or resp.json().get("tweets") or []
+    items: list[dict[str, Any]] = []
+    for tw in tweets[:limit]:
+        text = " ".join(str(tw.get("text") or tw.get("full_text") or "").split())
+        if not text:
+            continue
+        tw_id = str(tw.get("id", ""))
+        items.append(
+            {
+                "id": _make_id(f"X@{handle}", tw_id or text[:80]),
+                "source": f"X @{handle} (核心KOL一手推文)",
+                "category": "kol",
+                "title": text[:80],
+                "summary": text[:800],
+                "link": str(tw.get("url") or (f"https://x.com/{handle}/status/{tw_id}" if tw_id else f"https://x.com/{handle}")),
+                "published": str(tw.get("createdAt") or tw.get("created_at") or ""),
+            }
+        )
+    return items
+
+
+def _fetch_x_via_syndication(handle: str, limit: int) -> list[dict[str, Any]]:
+    """Parse public X timeline embed JSON (__NEXT_DATA__) when not rate-limited."""
+    resp = requests.get(
+        f"https://syndication.twitter.com/srv/timeline-profile/screen-name/{handle}",
+        headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"},
+        timeout=8,
+    )
+    resp.raise_for_status()
+    match = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', resp.text, re.S)
+    if not match:
+        return []
+    payload = json.loads(match.group(1))
+    entries = (
+        payload.get("props", {})
+        .get("pageProps", {})
+        .get("timeline", {})
+        .get("entries", [])
+    )
+    items: list[dict[str, Any]] = []
+    for entry in entries:
+        tw = entry.get("content", {}).get("tweet", {})
+        text = " ".join(str(tw.get("full_text") or tw.get("text") or "").split())
+        if not text:
+            continue
+        tw_id = str(tw.get("id_str") or tw.get("id") or "")
+        items.append(
+            {
+                "id": _make_id(f"X@{handle}", tw_id or text[:80]),
+                "source": f"X @{handle} (核心KOL一手推文)",
+                "category": "kol",
+                "title": text[:80],
+                "summary": text[:800],
+                "link": f"https://x.com/{handle}/status/{tw_id}" if tw_id else f"https://x.com/{handle}",
+                "published": str(tw.get("created_at", "")),
+            }
+        )
+        if len(items) >= limit:
+            break
+    return items
+
+
+def fetch_kol_x_feeds(limit_per_handle: int = 8) -> list[dict[str, Any]]:
+    """Fetch X/Twitter KOL updates (e.g. @KZG6886) with 4-tier fallback:
+    1) Official X API v2 (X_BEARER_TOKEN)
+    2) twitterapi.io (TWITTERAPI_IO_KEY)
+    3) X Syndication embed JSON
+    4) Public RSS mirrors
+    """
     settings = get_settings()
     items: list[dict[str, Any]] = []
     headers = {"User-Agent": "Mozilla/5.0 (compatible; StockMacroAgent/1.0)"}
 
     for handle in settings.kol_x_handles:
-        fetched = False
-        for tmpl in X_RSS_MIRRORS:
-            url = tmpl.format(handle=handle)
+        handle_items: list[dict[str, Any]] = []
+
+        # Tier 1: Official X API v2
+        if settings.x_bearer_token:
             try:
-                resp = requests.get(url, headers=headers, timeout=6)
-                resp.raise_for_status()
-                parsed = feedparser.parse(resp.content)
-                if not parsed.entries:
-                    continue
-                for entry in parsed.entries[:limit_per_handle]:
-                    title = _clean_html(getattr(entry, "title", ""))
-                    summary = _clean_html(getattr(entry, "summary", "") or getattr(entry, "description", ""))
-                    link = getattr(entry, "link", "") or f"https://x.com/{handle}"
-                    published = getattr(entry, "published", "") or datetime.now(timezone.utc).isoformat()
-                    if not title and not summary:
-                        continue
-                    items.append(
-                        {
-                            "id": _make_id(f"X@{handle}", title or summary[:80]),
-                            "source": f"X @{handle} (KOL)",
-                            "category": "kol",
-                            "title": title or summary[:80],
-                            "summary": summary or title,
-                            "link": link,
-                            "published": published,
-                        }
-                    )
-                logger.info("Fetched %d posts for X @%s via %s", min(len(parsed.entries), limit_per_handle), handle, url)
-                fetched = True
-                break
+                handle_items = _fetch_x_via_official_api(handle, settings.x_bearer_token, limit_per_handle)
+                if handle_items:
+                    logger.info("Fetched %d posts for X @%s via Official X API v2", len(handle_items), handle)
             except Exception as exc:
-                logger.debug("X mirror %s failed for @%s: %s", url, handle, exc)
-        if not fetched:
-            logger.warning("All X RSS mirrors unavailable for @%s; continuing with other feeds.", handle)
+                logger.warning("Official X API v2 failed for @%s: %s", handle, exc)
+
+        # Tier 2: twitterapi.io
+        if not handle_items and settings.twitterapi_io_key:
+            try:
+                handle_items = _fetch_x_via_twitterapi_io(handle, settings.twitterapi_io_key, limit_per_handle)
+                if handle_items:
+                    logger.info("Fetched %d posts for X @%s via twitterapi.io", len(handle_items), handle)
+            except Exception as exc:
+                logger.warning("twitterapi.io failed for @%s: %s", handle, exc)
+
+        # Tier 3: X Syndication embed JSON
+        if not handle_items:
+            try:
+                handle_items = _fetch_x_via_syndication(handle, limit_per_handle)
+                if handle_items:
+                    logger.info("Fetched %d posts for X @%s via X Syndication", len(handle_items), handle)
+            except Exception as exc:
+                logger.debug("X Syndication failed for @%s: %s", handle, exc)
+
+        # Tier 4: Public RSS mirrors
+        if not handle_items:
+            for tmpl in X_RSS_MIRRORS:
+                url = tmpl.format(handle=handle)
+                try:
+                    resp = requests.get(url, headers=headers, timeout=6)
+                    resp.raise_for_status()
+                    parsed = feedparser.parse(resp.content)
+                    if not parsed.entries:
+                        continue
+                    for entry in parsed.entries[:limit_per_handle]:
+                        title = _clean_html(getattr(entry, "title", ""))
+                        summary = _clean_html(getattr(entry, "summary", "") or getattr(entry, "description", ""))
+                        link = getattr(entry, "link", "") or f"https://x.com/{handle}"
+                        published = getattr(entry, "published", "") or datetime.now(timezone.utc).isoformat()
+                        if not title and not summary:
+                            continue
+                        handle_items.append(
+                            {
+                                "id": _make_id(f"X@{handle}", title or summary[:80]),
+                                "source": f"X @{handle} (核心KOL一手推文)",
+                                "category": "kol",
+                                "title": title or summary[:80],
+                                "summary": summary or title,
+                                "link": link,
+                                "published": published,
+                            }
+                        )
+                    if handle_items:
+                        logger.info("Fetched %d posts for X @%s via %s", len(handle_items), handle, url)
+                        break
+                except Exception as exc:
+                    logger.debug("X mirror %s failed for @%s: %s", url, handle, exc)
+
+        if not handle_items:
+            logger.warning(
+                "Could not fetch live tweets for X @%s via anonymous mirrors. "
+                "Configure CUSTOM_KOL_RSS_URLS (e.g. RSS.app), TWITTERAPI_IO_KEY, or X_BEARER_TOKEN for guaranteed delivery.",
+                handle,
+            )
+        items.extend(handle_items)
 
     return items
 
