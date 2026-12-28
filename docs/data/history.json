@@ -1,5 +1,241 @@
 [
   {
+    "id": "20261228_191354",
+    "mode": "afternoon_ashare",
+    "generated_at": "2026-12-28 19:13:54 BJT",
+    "news_count": 72,
+    "analysis": {
+      "report_title": "地缘突发冲击高估值 银行网安预算与代工涨价凸显分化",
+      "has_alert": true,
+      "market_temperature": "震荡分化",
+      "core_conclusion": "2026年12月28日A股震荡分化，科创50重挫1.83%，沪指微跌0.11%收于3553点，两市成交1.13万亿元。地缘突发美军空袭古巴引发全球避险，港股恒生科技应声大跌3.48%。核心KOL独家爆料指出三大国有大行拟调增2027年网安预算，重点投向抗量子加密与AI安全；同时台积电2027年先进制程拟调涨5-10%，加剧算力成本负担。结合摩根大通警告AI产业存在9300亿美元现金流缺口及美芯片出口法案生效，半导体与算力估值短期承压，资金转向油气防务及网安防御板块。",
+      "signals": [
+        {
+          "event_summary": "国有大行拟调增2027年网安预算 重点加码抗量子与AI防范",
+          "event_details": "据X @KZG6886爆料，工行、农行、建行等国有大行计划上调2027年网络安全预算。主因AI大模型降低黑客挖掘漏洞及绕过传统加密难度，新增资金将重点用于翻新加密体系、扩大抗量子加密试点，并收紧第三方软件接口与权限管控。",
+          "sentiment": "🔴 利好",
+          "impact_level": "A",
+          "transmission_logic": "AI智能化攻防演进推动金融机构安全防御需求激增，银行网安预算上调直接利好密码学、抗量子加密及数据安全厂商。中长期金融IT与安全国产化替代加速，短期对A股网络安全、密码板块形成强催化，但对依赖开放接口的第三方软件形成合规成本压力。",
+          "affected_sectors": {
+            "us": [
+              "网络安全",
+              "加密技术"
+            ],
+            "a_share": [
+              "网络安全",
+              "数据安全",
+              "抗量子加密",
+              "金融IT"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2137479467065024585"
+        },
+        {
+          "event_summary": "美军突发精确打击古巴哈瓦那设施 地缘风险激化油气避险",
+          "event_details": "据特朗普声明及CNBC报道，美军南方司令部于12月28日凌晨对古巴哈瓦那港军事设施与造船厂发动精确打击，声称摧毁其进攻性无人机等设施。古巴随即进入全面战备状态，中国外交部提醒公民暂勿前往。纳指期货一度跳水1%，港股油气板块逆势走强。",
+          "sentiment": "🟢 利空",
+          "impact_level": "S",
+          "transmission_logic": "地缘局势突发恶化加剧全球避险情绪，引发高β科技资产抛压，港股恒生科技重挫3.48%。原油等大宗商品因地缘溢价支撑走强。预计短期美股期货及全球风险偏好承压，资金将加速向防务军工、油气能源及黄金避险板块集中。",
+          "affected_sectors": {
+            "us": [
+              "原油与能源",
+              "国防军工"
+            ],
+            "a_share": [
+              "石油石化",
+              "国防军工",
+              "黄金避险"
+            ]
+          },
+          "source_name": "X @KZG6886 + CNBC 关联",
+          "source_url": "https://x.com/KZG6886/status/2137449019328856571"
+        },
+        {
+          "event_summary": "台积电2027年先进制程拟提价5-10% 算力BOM成本向下游传导",
+          "event_details": "据X @KZG6886最新爆料，台积电2027年先进制程涨价方案已基本定案，预计涨幅在5%-10%之间，具体根据不同客户的制程节点与订单用量协商划定。台积电官方对此保持不评论态度，仅表示调价出于策略导向考虑。",
+          "sentiment": "🟡 中性分化",
+          "impact_level": "A",
+          "transmission_logic": "晶圆代工巨头提价凸显先进制程产能持续紧俏，直接利好台积电毛利率与现金流。然而，芯片代工费用上涨将抬升英伟达、AMD及国内芯片设计厂商的BOM成本，进一步加重下游AI云厂商 Capex 负担，使芯片设计及大模型估值短期承压。",
+          "affected_sectors": {
+            "us": [
+              "晶圆代工",
+              "AI芯片设计"
+            ],
+            "a_share": [
+              "先进封装",
+              "半导体设备",
+              "国产芯片设计"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2137456911343886640"
+        },
+        {
+          "event_summary": "特朗普任由芯片出口新规生效 摩根大通警告AI存在9300亿缺口",
+          "event_details": "特朗普表态不会签署但任由《出口管制现代化法案》生效，警告中国将加快芯片自主研发，英伟达等美企中国市场收入受阻；同时摩根大通研报警告，全球AI产业资本开支飞速膨胀，目前正面临高达9300亿美元的自由现金流缺口。",
+          "sentiment": "🟢 利空",
+          "impact_level": "S",
+          "transmission_logic": "政策管制与商业化变现滞后双重打击AI算力链高估值。出口限制斩断美企华语区增量，倒逼国内半导体自主可控加速；而9300亿现金流缺口暴露出AI基础设施投入与产出倒挂，引发美股及A股高位算力硬件板块情绪落差与估值修复。",
+          "affected_sectors": {
+            "us": [
+              "半导体算力",
+              "云巨头"
+            ],
+            "a_share": [
+              "科创半导体",
+              "算力租赁",
+              "光模块"
+            ]
+          },
+          "source_name": "Yahoo Finance + 华尔街大行研报",
+          "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQM3p6OXdIQWd5dVB6d2pIZTlLYlZnVUFnc21rVEV2REdDYXFwZlB4UU8xczJFcWdjdmk5ZGZ3UGNVVkdlNVZPVHlJS0dWV2hIQXh6aFBRYjRTQ0VMWi1US0NCMlpUUGZpRHppcC1MSGFud21vdVlJeF9qQl9ydWFCUGo2VmFZUFNFZUtHNTFPMkUxWmFDYURwNmdFM1dmRHItWFhCVXpDZ3V1ck9mRmRpSThpSk1qbDRDRDVGdHJ1cE4?oc=5"
+        },
+        {
+          "event_summary": "Mt.Gox挪出16.6亿美元比特币 美联储维持银行高资本要求",
+          "event_details": "据X @KZG6886监测，沉寂半年的Mt. Gox清算钱包挪出16.6亿美元比特币至新空白地址，BTC跌至4.83万美元。美联储同日宣布将大型银行附加资本要求维持在2026年水平至2027年底，美元指数升至106.35，10年美债收益率居于5.03%。",
+          "sentiment": "🟢 利空",
+          "impact_level": "B",
+          "transmission_logic": "门头沟潜在巨额抛压直接打击加密货币偏好，美联储维持高资本监管与5%+的美债收益率高位，收紧全球宏观流动性阀门。流动性偏紧与风险偏好回落共同作用下，偏高估值的科技成长股将面临持续提估值阻力。",
+          "affected_sectors": {
+            "us": [
+              "加密货币概念",
+              "互联网科技"
+            ],
+            "a_share": [
+              "区块链",
+              "高股息资产"
+            ]
+          },
+          "source_name": "X @KZG6886 + Federal Reserve",
+          "source_url": "https://x.com/KZG6886/status/2137446633470386280"
+        }
+      ],
+      "strategy_outlook": "次日操作策略建议“弃高就低、偏向防御”。在地缘政治突发与美科技股Capex现金流质疑的双重压力下，算力与半导体等高位成长板块面临估值修整压力，需警惕科创50企稳信号。建议重点关注国有大行预算加码催化的网络安全、抗量子加密及数据要素板块，以及地缘避险驱动的油气与防务。密切跟踪10年期美债收益率（5.03%）与美股科技股盘前走势。"
+    },
+    "us_market": [
+      {
+        "symbol": "^IXIC",
+        "name": "纳斯达克综合",
+        "price": 25187.15,
+        "change_pct": 0.63
+      },
+      {
+        "symbol": "^GSPC",
+        "name": "标普500",
+        "price": 7430.93,
+        "change_pct": 0.71
+      },
+      {
+        "symbol": "^DJI",
+        "name": "道琼斯",
+        "price": 50539.15,
+        "change_pct": 0.86
+      },
+      {
+        "symbol": "^SOX",
+        "name": "费城半导体指数",
+        "price": 9743.25,
+        "change_pct": -0.9
+      },
+      {
+        "symbol": "NVDA",
+        "name": "英伟达 (AI算力锚)",
+        "price": 141.83,
+        "change_pct": 0.72
+      },
+      {
+        "symbol": "MU",
+        "name": "美光科技 (存储芯片)",
+        "price": 760.19,
+        "change_pct": -1.41
+      },
+      {
+        "symbol": "TSM",
+        "name": "台积电 (晶圆代工)",
+        "price": 348.11,
+        "change_pct": -0.5
+      },
+      {
+        "symbol": "AAPL",
+        "name": "苹果",
+        "price": 345.67,
+        "change_pct": 0.95
+      },
+      {
+        "symbol": "MSFT",
+        "name": "微软",
+        "price": 466.63,
+        "change_pct": 1.4
+      },
+      {
+        "symbol": "GC=F",
+        "name": "COMEX黄金 (避险锚)",
+        "price": 3614.5,
+        "change_pct": -0.88
+      },
+      {
+        "symbol": "BTC-USD",
+        "name": "比特币 (风险偏好锚)",
+        "price": 48305.75,
+        "change_pct": -1.89
+      },
+      {
+        "symbol": "^TNX",
+        "name": "10年期美债收益率",
+        "price": 5.03,
+        "change_pct": 0.0
+      },
+      {
+        "symbol": "DX-Y.NYB",
+        "name": "美元指数 (DXY)",
+        "price": 106.35,
+        "change_pct": 0.27
+      }
+    ],
+    "ashare_market": {
+      "indices": [
+        {
+          "code": "000001",
+          "name": "上证指数",
+          "price": 3553.67,
+          "change_pct": -0.11,
+          "amount_yi": 5205.3
+        },
+        {
+          "code": "399001",
+          "name": "深证成指",
+          "price": 10274.88,
+          "change_pct": -0.34,
+          "amount_yi": 6140.8
+        },
+        {
+          "code": "399006",
+          "name": "创业板指",
+          "price": 2194.4,
+          "change_pct": 0.23,
+          "amount_yi": 2758.2
+        },
+        {
+          "code": "000688",
+          "name": "科创50",
+          "price": 1212.07,
+          "change_pct": -1.83,
+          "amount_yi": 611.3
+        },
+        {
+          "code": "000300",
+          "name": "沪深300",
+          "price": 3899.96,
+          "change_pct": -0.07,
+          "amount_yi": 3083.4
+        }
+      ],
+      "top_sectors": [],
+      "bottom_sectors": []
+    }
+  },
+  {
     "id": "20261228_184532",
     "mode": "afternoon_ashare",
     "generated_at": "2026-12-28 18:45:32 BJT",
