@@ -1,5 +1,217 @@
 [
   {
+    "id": "20261228_195033",
+    "mode": "afternoon_ashare",
+    "generated_at": "2026-12-28 19:50:33 BJT",
+    "news_count": 72,
+    "analysis": {
+      "report_title": "美军空袭古巴震动全球市场，大行网络安全预算升级",
+      "has_alert": true,
+      "market_temperature": "震荡分化",
+      "core_conclusion": "今日全球市场遭遇地缘冲突与科技股风波双重夹击。美军突袭古巴引发避险情绪升温，纳指期货跳水，石油等板块走强；港股科技股承压大跌。同时，国内大行因AI黑客威胁计划上调网络安全预算，凸显信创与信息安全迫切性。台积电2027年先进制程涨价及芯片出口限制预期持续对硬件链形成扰动，A股维持窄幅震荡，科创板调整明显。",
+      "signals": [
+        {
+          "event_summary": "工农建三大行计划上调2027年网安预算防范AI黑客",
+          "event_details": "工行、农行、建行刚传出计划上调2027年网络安全预算，核心防范AI大模型带来的漏洞扫描与加密绕过风险。新增资金将重点用于翻新加密系统、扩大抗量子加密试点，并收紧以往疏于监管的第三方软件接口与权限。",
+          "sentiment": "🔴 利好",
+          "impact_level": "A",
+          "transmission_logic": "短期直接提振金融IT、网络安全及密码板块的市场情绪与订单预期；中长期看，随着大行对AI时代安全防护的重金投入，信创、网络安全与数据安全产业链有望迎来确定性景气上行。",
+          "affected_sectors": {
+            "us": [
+              "Cybersecurity"
+            ],
+            "a_share": [
+              "网络安全",
+              "信创",
+              "金融IT",
+              "密码学"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2137479467065024585"
+        },
+        {
+          "event_summary": "美军对古巴发动精确打击，引发避险情绪并致纳指期货跳水",
+          "event_details": "美国总统特朗普宣布美军和南方司令部对古巴哈瓦那港的军事设施和海军造船厂发动“精确打击”，摧毁相关军事设施，并警告古巴若有进一步进攻动作将面临更严厉打击。受此地缘冲突影响，纳指期货一度跳水跌超1%。",
+          "sentiment": "🟢 利空",
+          "impact_level": "S",
+          "transmission_logic": "突发地缘军事冲突迅速推升全球避险情绪，导致高风险资产如纳斯达克科技股、加密货币遭到抛售；而石油等大宗商品在供给担忧下获得资金青睐出现反弹，短期压制全球风险偏好。",
+          "affected_sectors": {
+            "us": [
+              "Defense",
+              "Energy",
+              "Tech"
+            ],
+            "a_share": [
+              "石油石化",
+              "军工",
+              "黄金"
+            ]
+          },
+          "source_name": "X @KZG6886 + CNBC Top News",
+          "source_url": "https://x.com/KZG6886/status/2137449019328856571"
+        },
+        {
+          "event_summary": "台积电2027年先进制程涨价5-10%方案传出定案",
+          "event_details": "市场传出台积电2027年先进制程涨价方案已定案，具体涨幅在5-10%之间，按各大客户的制程节点与实际用量差异化计算。台积电官方对此保持一贯不予评论态度，仅强调价格策略系导向性布局。",
+          "sentiment": "🟡 中性分化",
+          "impact_level": "A",
+          "transmission_logic": "短期内涨价预期将推高英伟达、苹果等下游芯片大厂的采购成本，对部分毛利率敏感的硬件环节产生挤压；但从中长期看，彰显了台积电在尖端晶圆代工领域的绝对定价权与强劲需求韧性。",
+          "affected_sectors": {
+            "us": [
+              "TSMC",
+              "Nvidia",
+              "Apple"
+            ],
+            "a_share": [
+              "半导体代工",
+              "先进封装",
+              "芯片设计"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2137456911343886640"
+        },
+        {
+          "event_summary": "新加坡对前英伟达客户Megaspeed涉违规转移服务器案提出指控",
+          "event_details": "新加坡检察机关正式对前英伟达客户Megaspeed提起刑事指控，指控其串谋非法转移576台搭载英伟达芯片的服务器，涉及金额高达1.6184亿美元，并指控这些服务器系犯罪所得。",
+          "sentiment": "🟢 利空",
+          "impact_level": "A",
+          "transmission_logic": "该事件反映出全球AI算力芯片转口贸易与出口管制合规审查正在持续收紧。短期内对海外算力黑市及相关转售渠道形成强力震慑，并可能引发市场对AI硬件供应链合规成本上升的担忧。",
+          "affected_sectors": {
+            "us": [
+              "Nvidia",
+              "AI Hardware"
+            ],
+            "a_share": [
+              "算力租赁",
+              "服务器",
+              "出海供应链"
+            ]
+          },
+          "source_name": "CNBC Tech",
+          "source_url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html"
+        }
+      ],
+      "strategy_outlook": "今日A股主板与创业板维持窄幅震荡，但科创50及港股科技板块受海外地缘突发事件与芯片出口管制预期拖累出现较大幅度调整。操作上，在年底流动性偏紧及外部地缘风险扰动加剧背景下，建议保持谨慎，控制仓位。重点关注具备自主可控逻辑的信创、网络安全（受益于大行预算上调）以及受地缘避险支撑的能源与黄金板块，回避高估值且缺乏基本面支撑的纯概念AI炒作。"
+    },
+    "us_market": [
+      {
+        "symbol": "^IXIC",
+        "name": "纳斯达克综合",
+        "price": 25187.15,
+        "change_pct": 0.63
+      },
+      {
+        "symbol": "^GSPC",
+        "name": "标普500",
+        "price": 7430.93,
+        "change_pct": 0.71
+      },
+      {
+        "symbol": "^DJI",
+        "name": "道琼斯",
+        "price": 50539.15,
+        "change_pct": 0.86
+      },
+      {
+        "symbol": "^SOX",
+        "name": "费城半导体指数",
+        "price": 9743.25,
+        "change_pct": -0.9
+      },
+      {
+        "symbol": "NVDA",
+        "name": "英伟达 (AI算力锚)",
+        "price": 141.83,
+        "change_pct": 0.72
+      },
+      {
+        "symbol": "MU",
+        "name": "美光科技 (存储芯片)",
+        "price": 760.19,
+        "change_pct": -1.41
+      },
+      {
+        "symbol": "TSM",
+        "name": "台积电 (晶圆代工)",
+        "price": 348.11,
+        "change_pct": -0.5
+      },
+      {
+        "symbol": "AAPL",
+        "name": "苹果",
+        "price": 345.67,
+        "change_pct": 0.95
+      },
+      {
+        "symbol": "MSFT",
+        "name": "微软",
+        "price": 466.63,
+        "change_pct": 1.4
+      },
+      {
+        "symbol": "BTC-USD",
+        "name": "比特币 (风险偏好锚)",
+        "price": 48201.56,
+        "change_pct": -2.1
+      },
+      {
+        "symbol": "^TNX",
+        "name": "10年期美债收益率",
+        "price": 5.03,
+        "change_pct": 0.0
+      },
+      {
+        "symbol": "DX-Y.NYB",
+        "name": "美元指数 (DXY)",
+        "price": 106.39,
+        "change_pct": 0.31
+      }
+    ],
+    "ashare_market": {
+      "indices": [
+        {
+          "code": "000001",
+          "name": "上证指数",
+          "price": 3553.67,
+          "change_pct": -0.11,
+          "amount_yi": 5205.3
+        },
+        {
+          "code": "399001",
+          "name": "深证成指",
+          "price": 10274.88,
+          "change_pct": -0.34,
+          "amount_yi": 6140.8
+        },
+        {
+          "code": "399006",
+          "name": "创业板指",
+          "price": 2194.4,
+          "change_pct": 0.23,
+          "amount_yi": 2758.2
+        },
+        {
+          "code": "000688",
+          "name": "科创50",
+          "price": 1212.07,
+          "change_pct": -1.83,
+          "amount_yi": 611.3
+        },
+        {
+          "code": "000300",
+          "name": "沪深300",
+          "price": 3899.96,
+          "change_pct": -0.07,
+          "amount_yi": 3083.4
+        }
+      ],
+      "top_sectors": [],
+      "bottom_sectors": []
+    }
+  },
+  {
     "id": "20261228_194028",
     "mode": "afternoon_ashare",
     "generated_at": "2026-12-28 19:40:28 BJT",
