@@ -93,10 +93,10 @@ def format_wechat_oa_html(
     """Format rich inline-styled HTML suitable for PushPlus (WeChat HTML) & WeChat OA Draft Box."""
     settings = get_settings()
     now_str = datetime.now(BJT).strftime("%Y-%m-%d %H:%M")
-    title = html.escape(analysis.get("report_title", "每日宏观与产业复盘"))
+    title = html.escape(analysis.get("report_title", "每日宏观与产业复盘").replace("`", ""))
     temp = html.escape(analysis.get("market_temperature", "震荡分化"))
-    conclusion = html.escape(analysis.get("core_conclusion", ""))
-    outlook = html.escape(analysis.get("strategy_outlook", ""))
+    conclusion = html.escape(analysis.get("core_conclusion", "").replace("`", ""))
+    outlook = html.escape(analysis.get("strategy_outlook", "").replace("`", ""))
     signals = analysis.get("signals", [])
 
     signal_blocks: list[str] = []
@@ -105,9 +105,9 @@ def format_wechat_oa_html(
         badge_color = "#dc2626" if "利好" in sentiment else ("#059669" if "利空" in sentiment else "#d97706")
         badge_bg = "#fef2f2" if "利好" in sentiment else ("#ecfdf5" if "利空" in sentiment else "#fffbeb")
         level = html.escape(sig.get("impact_level", "B"))
-        summary = html.escape(sig.get("event_summary", ""))
-        details = html.escape(sig.get("event_details", ""))
-        logic = html.escape(sig.get("transmission_logic", ""))
+        summary = html.escape(sig.get("event_summary", "").replace("`", ""))
+        details = html.escape(sig.get("event_details", "").replace("`", ""))
+        logic = html.escape(sig.get("transmission_logic", "").replace("`", ""))
         sectors = sig.get("affected_sectors", {})
         us_sec = html.escape("、".join(sectors.get("us", [])) or "无")
         a_sec = html.escape("、".join(sectors.get("a_share", [])) or "无")
@@ -132,16 +132,13 @@ def format_wechat_oa_html(
 
         signal_blocks.append(
             f"""
-            <section style="margin-bottom:14px;padding:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid {badge_color};">
-              <p style="margin:0 0 8px 0;font-size:15px;font-weight:700;color:#0f172a;line-height:1.45;">
-                <span style="display:inline-block;padding:2px 7px;border-radius:4px;background:{badge_bg};color:{badge_color};font-size:12px;margin-right:6px;">{level}级 · {html.escape(sentiment)}</span>
-                {idx}. {summary}
-              </p>
+            <section style="margin-bottom:14px;padding:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid {badge_color};text-align:left;">
+              <p style="margin:0 0 8px 0;font-size:15px;font-weight:700;color:#0f172a;line-height:1.5;text-align:left;"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:{badge_bg};color:{badge_color};font-size:12px;margin-right:8px;vertical-align:middle;">{level}级 · {html.escape(sentiment)}</span><span style="vertical-align:middle;">{idx}. {summary}</span></p>
               {details_html}
-              <p style="margin:6px 0;font-size:13.5px;line-height:1.65;color:#334155;">
+              <p style="margin:6px 0;font-size:13.5px;line-height:1.65;color:#334155;text-align:left;">
                 <strong style="color:#0f172a;">🧠 传导分析：</strong>{logic}
               </p>
-              <p style="margin:6px 0 0 0;font-size:12.5px;color:#475569;">
+              <p style="margin:6px 0 0 0;font-size:12.5px;color:#475569;text-align:left;">
                 <strong>🏷️ 板块映射：</strong>美股（{us_sec}）｜ A股（{a_sec}）
               </p>
               {source_html}
