@@ -1,5 +1,221 @@
 [
   {
+    "id": "20261229_183058",
+    "mode": "afternoon_ashare",
+    "generated_at": "2026-12-29 18:30:58 BJT",
+    "news_count": 72,
+    "analysis": {
+      "report_title": "A股窄幅震荡收红，警惕AI金融黑客与地缘制裁",
+      "has_alert": true,
+      "market_temperature": "震荡分化",
+      "core_conclusion": "今日A股全天维持窄幅震荡，各大指数小幅收红，上证指数报收3562.5点，两市成交额保持适度活跃。海外宏观与科技面扰动不断，美国NHTSA扩大特斯拉电子门把手全系调查，韩国松绑加密监管沙盒；国内方面，公安部刑侦局发布紧急提示，警惕黑客借助AI攻击全球金融系统及银企直联端口。整体来看，当前市场多空博弈焦灼，年末资金观望情绪较浓，硬科技与金融安全防护成为多空交织的关键博弈点。",
+      "signals": [
+        {
+          "event_summary": "特斯拉电子门把手遭NHTSA全系调查",
+          "event_details": "美国国家公路交通安全管理局（NHTSA）已将针对特斯拉电子门把手的调查范围扩大至全系车型，涵盖Model S、Model X、Model 3、Model Y以及Cybertruct等共计370万辆汽车。调查起因系断电后乘客被困车内的多起投诉，后续大概率将引发官方正式召回动作。",
+          "sentiment": "🟢 利空",
+          "impact_level": "A",
+          "transmission_logic": "短期内该调查将对特斯拉品牌信誉及销量预期构成压制，并对其核心供应链的交付节奏产生扰动。对A股特斯拉产业链及新能源汽车零部件板块形成情绪利空，但从长远看将倒逼车企优化机械冗余设计，利好具备安全冗余设计能力的高端零部件供应商。",
+          "affected_sectors": {
+            "us": [
+              "TSLA",
+              "汽车零部件"
+            ],
+            "a_share": [
+              "新能源汽车",
+              "汽车零部件",
+              "智能座舱"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2137849521283682635"
+        },
+        {
+          "event_summary": "公安部警示AI攻击金融系统及银企直联",
+          "event_details": "公安部刑侦局发布紧急安全提示，指出黑客正利用AI批量扫描漏洞并攻击全球金融系统。多家支付机构的银企直联端口遭到入侵并已有企业账户资金被盗，不法分子通过AI伪造付款指令转账。官方建议发现异常应立即断网、保存日志并报警。",
+          "sentiment": "🟢 利空",
+          "impact_level": "S",
+          "transmission_logic": "该事件直接暴露出随着AI技术普及带来的网络安全漏洞与金融欺诈风险。短期将引发市场对金融机构、企业OA/ERP系统信息安全的强烈担忧，利空相关传统软件服务商，但中长期将大幅增加银行IT系统、企业级网络安全防护及国产化信创安全的财政与商业采购预算，显著利好信息安全与信创板块。",
+          "affected_sectors": {
+            "us": [
+              "Cybersecurity",
+              "Fintech"
+            ],
+            "a_share": [
+              "网络安全",
+              "信创",
+              "金融IT"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2137821849446965682"
+        },
+        {
+          "event_summary": "韩国双线放宽加密监管试水链上支付",
+          "event_details": "韩国金融委员会宣布自明年1月起松绑网络隔离，允许金融机构进入沙盒试水链上支付和汇款业务，但稳定币目前仍被排除在外。同时，公平交易委员会同步推进引入持牌流动性提供者，旨在打破大所垄断局面并缓解小所流动性不足问题。",
+          "sentiment": "🔴 利好",
+          "impact_level": "A",
+          "transmission_logic": "韩国监管层面的实质性松绑标志着主流合规金融机构进一步向区块链及加密支付领域渗透，有助于改善亚洲区域加密资产的流动性深度与合规预期。短期内利好加密货币生态及相关概念股，中长期加速全球传统金融与Web3基础设施的融合进程。",
+          "affected_sectors": {
+            "us": [
+              "Coinbase",
+              "Crypto-related"
+            ],
+            "a_share": [
+              "数字货币",
+              "金融科技"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2137826962798456947"
+        },
+        {
+          "event_summary": "美众议院通过涉华先进AI芯片出口管制法案",
+          "event_details": "美国众议院正式通过旨在进一步加强对华先进AI芯片出口管制的全新法案。该项立法出台正值华盛顿与北京之间的贸易休战期面临六个月延期考验之际，显示出美国在核心高科技领域的长期遏制战略并未因短期缓和而改变。",
+          "sentiment": "🟢 利空",
+          "impact_level": "S",
+          "transmission_logic": "法案的通过进一步收紧了高端算力芯片的海外供应链敞口，短期对国内AI大模型训练和算力基础设施建设构成心理压力与外部供应链扰动；但从中长期来看，将坚定不移地加速国产AI芯片、半导体设备及高带宽存储（HBM）的自主可控与国产替代进程。",
+          "affected_sectors": {
+            "us": [
+              "NVDA",
+              "AMD",
+              "半导体设备"
+            ],
+            "a_share": [
+              "国产芯片",
+              "半导体设备",
+              "AI算力"
+            ]
+          },
+          "source_name": "CNBC Tech + 中文宏观与半导体热词",
+          "source_url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html"
+        }
+      ],
+      "strategy_outlook": "次日策略建议保持稳健防守，控制仓位。鉴于公安部关于AI金融安全警告及美国对华芯片新规的扰动，盘面热点或继续向自主可控、网络安全及低估值红利方向倾斜。重点观察成交量变化及北向资金动向，防范年末流动性紧平衡带来的板块快速轮动风险。"
+    },
+    "us_market": [
+      {
+        "symbol": "^IXIC",
+        "name": "纳斯达克综合",
+        "price": 25090.63,
+        "change_pct": -0.38
+      },
+      {
+        "symbol": "^GSPC",
+        "name": "标普500",
+        "price": 7418.97,
+        "change_pct": -0.16
+      },
+      {
+        "symbol": "^DJI",
+        "name": "道琼斯",
+        "price": 50481.92,
+        "change_pct": -0.11
+      },
+      {
+        "symbol": "^SOX",
+        "name": "费城半导体指数",
+        "price": 9825.07,
+        "change_pct": 0.84
+      },
+      {
+        "symbol": "NVDA",
+        "name": "英伟达 (AI算力锚)",
+        "price": 141.85,
+        "change_pct": 0.01
+      },
+      {
+        "symbol": "MU",
+        "name": "美光科技 (存储芯片)",
+        "price": 746.26,
+        "change_pct": -1.81
+      },
+      {
+        "symbol": "TSM",
+        "name": "台积电 (晶圆代工)",
+        "price": 348.03,
+        "change_pct": -0.02
+      },
+      {
+        "symbol": "AAPL",
+        "name": "苹果",
+        "price": 343.76,
+        "change_pct": -0.55
+      },
+      {
+        "symbol": "MSFT",
+        "name": "微软",
+        "price": 463.73,
+        "change_pct": -0.62
+      },
+      {
+        "symbol": "GC=F",
+        "name": "COMEX黄金 (避险锚)",
+        "price": 3619.5,
+        "change_pct": 0.46
+      },
+      {
+        "symbol": "BTC-USD",
+        "name": "比特币 (风险偏好锚)",
+        "price": 48506.33,
+        "change_pct": -0.94
+      },
+      {
+        "symbol": "^TNX",
+        "name": "10年期美债收益率",
+        "price": 5.04,
+        "change_pct": 0.16
+      },
+      {
+        "symbol": "DX-Y.NYB",
+        "name": "美元指数 (DXY)",
+        "price": 106.36,
+        "change_pct": -0.04
+      }
+    ],
+    "ashare_market": {
+      "indices": [
+        {
+          "code": "000001",
+          "name": "上证指数",
+          "price": 3562.5,
+          "change_pct": 0.25,
+          "amount_yi": 5281.7
+        },
+        {
+          "code": "399001",
+          "name": "深证成指",
+          "price": 10317.81,
+          "change_pct": 0.42,
+          "amount_yi": 6363.9
+        },
+        {
+          "code": "399006",
+          "name": "创业板指",
+          "price": 2199.48,
+          "change_pct": 0.23,
+          "amount_yi": 2825.8
+        },
+        {
+          "code": "000688",
+          "name": "科创50",
+          "price": 1216.62,
+          "change_pct": 0.38,
+          "amount_yi": 651.0
+        },
+        {
+          "code": "000300",
+          "name": "沪深300",
+          "price": 3912.01,
+          "change_pct": 0.31,
+          "amount_yi": 3235.2
+        }
+      ],
+      "top_sectors": [],
+      "bottom_sectors": []
+    }
+  },
+  {
     "id": "20261229_065100",
     "mode": "afternoon_ashare",
     "generated_at": "2026-12-29 06:51:00 BJT",
