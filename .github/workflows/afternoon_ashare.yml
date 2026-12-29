@@ -1,7 +1,7 @@
-name: A-Share Daily Review (16:00 BJT)
+name: A-Share Daily Review (18:00 BJT)
 
 on:
-  # Triggered on time via external cron-job.org (16:00 BJT Mon-Fri) to avoid GitHub cron delays
+  # Triggered on time via external cron-job / Cloudflare Worker (17:59 BJT Mon-Fri)
   workflow_dispatch:
 
 permissions:
