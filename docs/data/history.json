@@ -1,5 +1,216 @@
 [
   {
+    "id": "20261230_180031",
+    "mode": "afternoon_ashare",
+    "generated_at": "2026-12-30 18:00:31 BJT",
+    "news_count": 72,
+    "analysis": {
+      "report_title": "存储扩产超预期与AI算力资本开支激增",
+      "has_alert": true,
+      "market_temperature": "震荡分化",
+      "core_conclusion": "今日A股在沪深300领涨下表现韧性，但科创板与创业板承压。全球宏观层面，美债收益率攀升至5.06%压制科技股估值，但产业端出现强力对冲：SK海力士逆势向ASML砸下9.31万亿韩元扩产存储，直接证伪了市场关于存储周期见顶的担忧；同时，亚马逊、谷歌、Meta等五大巨头2027年资本开支预计达1.2万亿美元，AI算力基建需求依然处于高位。KOL爆料字节跳动Seedance 3.0及Agent布局，显示国内大模型厂商正从单纯模型竞争转向应用落地与参数规模的军备竞赛。市场主线正从纯粹的AI炒作转向具备实质订单支撑的存储与算力基建环节。",
+      "signals": [
+        {
+          "event_summary": "SK海力士逆势扩产，斥资9.31万亿韩元采购DUV设备",
+          "event_details": "据X @KZG6886爆料，SK海力士已正式公告向ASML采购价值9.31万亿韩元的DUV光刻设备，交付周期为两年。此举旨在扩充内存产能，直接打破了近期市场关于存储芯片行业进入寒冬、订单萎缩的悲观预期，显示存储巨头对未来AI驱动的内存需求仍保持极高信心。",
+          "sentiment": "🔴 利好",
+          "impact_level": "S",
+          "transmission_logic": "存储周期是半导体行业的先行指标。海力士的大额设备订单将直接利好上游半导体设备供应商及国内存储产业链（如长存、长鑫的国产替代配套）。短期内将修复存储板块估值，缓解市场对存储价格崩盘的担忧，中长期看，AI算力对高带宽内存（HBM）的刚性需求将持续支撑存储厂商的资本开支。",
+          "affected_sectors": {
+            "us": [
+              "MU",
+              "ASML",
+              "NVDA"
+            ],
+            "a_share": [
+              "存储芯片",
+              "半导体设备"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2138186577771966950"
+        },
+        {
+          "event_summary": "五大科技巨头2027年资本开支预计超1.2万亿美元",
+          "event_details": "亚马逊、谷歌、Meta、微软、甲骨文五大巨头2027年资本开支总额预计将达到1.2万亿美元，这一数字甚至超过了标普500指数中其余所有公司的资本开支总和。该数据揭示了全球科技巨头在AI基础设施建设上的投入力度并未减弱，依然处于高强度的算力军备竞赛阶段。",
+          "sentiment": "🔴 利好",
+          "impact_level": "S",
+          "transmission_logic": "巨额资本开支是AI算力产业链的生命线。传导逻辑上，首先利好英伟达及台积电等核心算力硬件供应商，其次带动光模块、服务器液冷及数据中心基础设施需求。A股相关算力租赁、光模块及PCB厂商将直接受益于全球算力基建的持续高景气度，订单确定性进一步增强。",
+          "affected_sectors": {
+            "us": [
+              "NVDA",
+              "MSFT",
+              "GOOGL"
+            ],
+            "a_share": [
+              "光模块",
+              "AI算力",
+              "服务器"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2138174053785669726"
+        },
+        {
+          "event_summary": "字节跳动Seedance 3.0计划春节前后发布，深度集成Agent",
+          "event_details": "据X @KZG6886爆料，字节跳动计划在2027年春节前后推出Seedance 3.0视频生成模型，参数规模将达到前所未有的水平，并重点引入Agent（智能体）功能。尽管火山引擎否认了此前关于Seedance年化收入45亿美元的传闻，但产品迭代节奏明确，显示字节在AI应用层面的激进布局。",
+          "sentiment": "🔴 利好",
+          "impact_level": "A",
+          "transmission_logic": "视频模型与Agent的结合是AI应用落地的关键转折点。此举将带动国内大模型厂商的算力需求，并推动AI应用软件及数据中心运营业务的发展。利好国内AI应用开发商及拥有算力储备的互联网大厂，短期内将提振AI应用板块的情绪，中长期看好AI Agent商业化进程。",
+          "affected_sectors": {
+            "us": [
+              "META",
+              "ADBE"
+            ],
+            "a_share": [
+              "AI应用",
+              "数据中心",
+              "互联网传媒"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2138186960489619904"
+        },
+        {
+          "event_summary": "美联储维持大型银行资本要求，宏观流动性预期偏紧",
+          "event_details": "美联储宣布将大型复杂银行的额外资本要求维持在2026年水平，直至2027年底最终规则生效。同时，市场对美联储连续加息的预期导致美债抛盘苏醒，10年期美债收益率攀升至5.06%，全球风险资产面临估值重估压力。",
+          "sentiment": "🟢 利空",
+          "impact_level": "A",
+          "transmission_logic": "高利率环境对高估值科技股构成压制，导致纳指及费城半导体指数承压。对于A股而言，美债收益率上行会通过汇率传导影响北向资金流向，压制成长股估值。建议关注高股息红利板块作为防御，同时警惕高估值AI题材在流动性收紧背景下的回调风险。",
+          "affected_sectors": {
+            "us": [
+              "金融",
+              "科技股"
+            ],
+            "a_share": [
+              "银行",
+              "高股息",
+              "成长股"
+            ]
+          },
+          "source_name": "Federal Reserve + 财联社",
+          "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"
+        }
+      ],
+      "strategy_outlook": "次日策略：市场处于存量博弈下的结构性行情，建议关注存储与算力基建的补涨机会。重点观察指标：10年期美债收益率是否突破5.1%（若突破，成长股将面临更大抛压）；北向资金流向。操作上，避开纯概念炒作，聚焦有实质性订单支撑的存储产业链与AI算力核心标的。风险提示：美联储加息预期强化可能导致全球科技股集体回调，需警惕高位AI个股的补跌风险。"
+    },
+    "us_market": [
+      {
+        "symbol": "^IXIC",
+        "name": "纳斯达克综合",
+        "price": 24936.33,
+        "change_pct": -0.61
+      },
+      {
+        "symbol": "^GSPC",
+        "name": "标普500",
+        "price": 7393.4,
+        "change_pct": -0.34
+      },
+      {
+        "symbol": "^DJI",
+        "name": "道琼斯",
+        "price": 50455.94,
+        "change_pct": -0.05
+      },
+      {
+        "symbol": "^SOX",
+        "name": "费城半导体指数",
+        "price": 9634.8,
+        "change_pct": -1.94
+      },
+      {
+        "symbol": "NVDA",
+        "name": "英伟达 (AI算力锚)",
+        "price": 140.11,
+        "change_pct": -1.23
+      },
+      {
+        "symbol": "MU",
+        "name": "美光科技 (存储芯片)",
+        "price": 712.35,
+        "change_pct": -4.54
+      },
+      {
+        "symbol": "TSM",
+        "name": "台积电 (晶圆代工)",
+        "price": 342.59,
+        "change_pct": -1.56
+      },
+      {
+        "symbol": "AAPL",
+        "name": "苹果",
+        "price": 343.4,
+        "change_pct": -0.1
+      },
+      {
+        "symbol": "MSFT",
+        "name": "微软",
+        "price": 461.84,
+        "change_pct": -0.41
+      },
+      {
+        "symbol": "GC=F",
+        "name": "COMEX黄金 (避险锚)",
+        "price": 3558.9,
+        "change_pct": -0.15
+      },
+      {
+        "symbol": "^TNX",
+        "name": "10年期美债收益率",
+        "price": 5.06,
+        "change_pct": 0.56
+      },
+      {
+        "symbol": "DX-Y.NYB",
+        "name": "美元指数 (DXY)",
+        "price": 106.93,
+        "change_pct": 0.11
+      }
+    ],
+    "ashare_market": {
+      "indices": [
+        {
+          "code": "000001",
+          "name": "上证指数",
+          "price": 3583.57,
+          "change_pct": 0.59,
+          "amount_yi": 5710.5
+        },
+        {
+          "code": "399001",
+          "name": "深证成指",
+          "price": 10324.18,
+          "change_pct": 0.06,
+          "amount_yi": 6791.6
+        },
+        {
+          "code": "399006",
+          "name": "创业板指",
+          "price": 2195.34,
+          "change_pct": -0.19,
+          "amount_yi": 2885.2
+        },
+        {
+          "code": "000688",
+          "name": "科创50",
+          "price": 1217.91,
+          "change_pct": 0.11,
+          "amount_yi": 631.9
+        },
+        {
+          "code": "000300",
+          "name": "沪深300",
+          "price": 3950.52,
+          "change_pct": 0.98,
+          "amount_yi": 3600.9
+        }
+      ],
+      "top_sectors": [],
+      "bottom_sectors": []
+    }
+  },
+  {
     "id": "20261230_070010",
     "mode": "morning_us",
     "generated_at": "2026-12-30 07:00:10 BJT",
