@@ -1,5 +1,182 @@
 [
   {
+    "id": "20270101_065953",
+    "mode": "morning_us",
+    "generated_at": "2027-01-01 06:59:53 BJT",
+    "news_count": 72,
+    "analysis": {
+      "report_title": "美股收盘与KOL硬核前瞻：算力上天与美光连跌",
+      "has_alert": true,
+      "market_temperature": "震荡分化",
+      "core_conclusion": "隔夜美股三大指数集体收跌，费城半导体指数跌1.6%，美光创2015年来最长九连跌。与此同时，KOL爆料多项重磅一手情报：xAI开源528亿参数基座River-1-Base，SpaceX上线Grok 5测试版；FCC批准Starcloud部署多达8.8万颗卫星建设轨道数据中心，美 FAA 获得 Air Space Intelligence 10% 股权；贵金属创历史最差年度表现。A股今日将面临外部科技股调整压力，但太空算力、开源AI生态与半导体供应链结构性机遇凸显。",
+      "signals": [
+        {
+          "event_summary": "FCC批准Starcloud部署多达8.8万颗卫星建轨道数据中心",
+          "event_details": "据X平台核心KOL @KZG6886 爆料，美国FCC刚正式批准英伟达支持的Starcloud部署最多8.8万颗卫星建轨道数据中心。继SpaceX获批100万颗AI计算卫星后，这成为第二家获批的太空算力企业，尽管太空散热和太阳能板难题尚未彻底解开，但政策牌照已率先落地。",
+          "sentiment": "🔴 利好",
+          "impact_level": "A",
+          "transmission_logic": "该事件标志着全球AI算力基础设施向“太空轨道”延伸的商业化步伐超预期。短期内利好美股英伟达及商业航天板块，对A股市场的卫星互联网、商业航天制造、空间散热以及低轨星座通信等相关细分赛道形成强烈的产业情绪催化和估值拔高逻辑。",
+          "affected_sectors": {
+            "us": [
+              "AI算力",
+              "商业航天",
+              "半导体"
+            ],
+            "a_share": [
+              "卫星互联网",
+              "商业航天",
+              "军工电子"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2138730260162376024"
+        },
+        {
+          "event_summary": "xAI发布开源528亿激活参数预训练基座River-1-Base",
+          "event_details": "据X平台核心KOL @KZG6886 爆料，xAI联合创始人Igor Babuschkin旗下的River AI正式推出River-1-Base，具备528亿激活参数，支持百万token上下文，且权重直接开源。本次发布的是纯预训练基座模型，未进行对话微调，旨在赋能开发者进行私有模型深度训练。",
+          "sentiment": "🔴 利好",
+          "impact_level": "A",
+          "transmission_logic": "xAI等海外巨头持续加码开源大模型底座，大幅降低了全球垂直行业与企业级私有化大模型的训练成本。对A股而言，将持续刺激AI应用软件、算力租赁、国产大模型微调以及数据要素等板块的商业化落地预期，利好大模型赋能的科技成长股。",
+          "affected_sectors": {
+            "us": [
+              "AI软件",
+              "云服务",
+              "大模型"
+            ],
+            "a_share": [
+              "人工智能",
+              "软件开发",
+              "算力租赁"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2138712731448652252"
+        },
+        {
+          "event_summary": "美光科技遭遇九连跌创2015年来最长纪录，较6月高点跌超42%",
+          "event_details": "美光科技盘中持续走低，录得自2015年以来的最长九连跌纪录。尽管全年算总账涨幅仍超一倍且2027年HBM产能已全部售罄，但自6月高点算起跌幅已超42%。与此同时，美股存储板块在获利盘回吐与合规审查担忧下集体回调。",
+          "sentiment": "🟢 利空",
+          "impact_level": "S",
+          "transmission_logic": "美光作为全球存储芯片风向标出现持续深度回调，将直接对A股存储芯片（DRAM/NAND、HBM概念链）及半导体板块产生短期情绪压制。资金可能因海外高位科技股的波动而流出高估值周期成长股，但中长期看国内存储国产替代逻辑依然具有韧性。",
+          "affected_sectors": {
+            "us": [
+              "存储芯片",
+              "半导体"
+            ],
+            "a_share": [
+              "存储芯片",
+              "半导体设备",
+              "消费电子"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2138713026773782937"
+        },
+        {
+          "event_summary": "美国联邦航空管理局获取AI空管商Air Space Intelligence股权",
+          "event_details": "据X平台核心KOL @KZG6886 与CNBC报道，美国联邦航空管理局（FAA）正式与AI空管承包商Air Space Intelligence签下协议，拿到该公司最高10%的认股权证。该公司当前估值已达30亿美元，未来行权收益将上缴美国财政部或投回国家空域系统。",
+          "sentiment": "🟡 中性分化",
+          "impact_level": "B",
+          "transmission_logic": "美国政府通过‘订单绑定股权’的创新模式深度介入前沿AI基础设施建设，开创了公共部门利用股权分享AI红利的先例。这体现了美国对关键AI民用与空管基础设施的控制力加强，短期对美股相关AI垂直软件企业估值体系有结构性影响，对A股低空经济及民航信息化建设有借鉴意义。",
+          "affected_sectors": {
+            "us": [
+              "AI应用",
+              "航空航天",
+              "政府IT"
+            ],
+            "a_share": [
+              "低空经济",
+              "民航信息化",
+              "人工智能"
+            ]
+          },
+          "source_name": "X @KZG6886",
+          "source_url": "https://x.com/KZG6886/status/2138730543105880366"
+        }
+      ],
+      "strategy_outlook": "今日A股开盘面临隔夜美股科技股走弱及费城半导体指数下跌的外部情绪传导，半导体与存储产业链或有惯性震荡。操作上，建议密切关注海外KOL提及的太空算力、商业航天、开源AI生态等前沿科技方向的映射机会，同时警惕高位半导体股的短期回调风险。建议配置偏向自主可控、低空经济及具抗跌属性的内需主线。"
+    },
+    "us_market": [
+      {
+        "symbol": "^IXIC",
+        "name": "纳斯达克综合",
+        "price": 24493.17,
+        "change_pct": -0.96
+      },
+      {
+        "symbol": "^GSPC",
+        "name": "标普500",
+        "price": 7265.61,
+        "change_pct": -0.9
+      },
+      {
+        "symbol": "^DJI",
+        "name": "道琼斯",
+        "price": 49520.78,
+        "change_pct": -0.88
+      },
+      {
+        "symbol": "^SOX",
+        "name": "费城半导体指数",
+        "price": 9339.92,
+        "change_pct": -1.6
+      },
+      {
+        "symbol": "NVDA",
+        "name": "英伟达 (AI算力锚)",
+        "price": 134.85,
+        "change_pct": -1.33
+      },
+      {
+        "symbol": "MU",
+        "name": "美光科技 (存储芯片)",
+        "price": 680.03,
+        "change_pct": -2.61
+      },
+      {
+        "symbol": "TSM",
+        "name": "台积电 (晶圆代工)",
+        "price": 339.09,
+        "change_pct": -0.67
+      },
+      {
+        "symbol": "AAPL",
+        "name": "苹果",
+        "price": 337.33,
+        "change_pct": -0.78
+      },
+      {
+        "symbol": "MSFT",
+        "name": "微软",
+        "price": 457.31,
+        "change_pct": -1.05
+      },
+      {
+        "symbol": "BTC-USD",
+        "name": "比特币 (风险偏好锚)",
+        "price": 49511.67,
+        "change_pct": -0.85
+      },
+      {
+        "symbol": "^TNX",
+        "name": "10年期美债收益率",
+        "price": 5.2,
+        "change_pct": 2.85
+      },
+      {
+        "symbol": "DX-Y.NYB",
+        "name": "美元指数 (DXY)",
+        "price": 107.45,
+        "change_pct": 0.42
+      }
+    ],
+    "ashare_market": {
+      "indices": [],
+      "top_sectors": [],
+      "bottom_sectors": []
+    }
+  },
+  {
     "id": "20261231_180029",
     "mode": "afternoon_ashare",
     "generated_at": "2026-12-31 18:00:29 BJT",
