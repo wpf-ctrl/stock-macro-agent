@@ -9,4 +9,5 @@ venv/
 output/
 state/seen_alerts.json
 state/oa_thumb_media_id.txt
+state/last_pushed_report_id.txt
 *.log
