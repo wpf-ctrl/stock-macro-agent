@@ -1,99 +1,100 @@
 {
-  "id": "20270101_065953",
-  "mode": "morning_us",
-  "generated_at": "2027-01-01 06:59:53 BJT",
+  "id": "20270101_175954",
+  "mode": "afternoon_ashare",
+  "generated_at": "2027-01-01 17:59:54 BJT",
   "news_count": 72,
   "analysis": {
-    "report_title": "美股收盘与KOL硬核前瞻：算力上天与美光连跌",
+    "report_title": "跨年宏观与AI算力深度复盘",
     "has_alert": true,
     "market_temperature": "震荡分化",
-    "core_conclusion": "隔夜美股三大指数集体收跌，费城半导体指数跌1.6%，美光创2015年来最长九连跌。与此同时，KOL爆料多项重磅一手情报：xAI开源528亿参数基座River-1-Base，SpaceX上线Grok 5测试版；FCC批准Starcloud部署多达8.8万颗卫星建设轨道数据中心，美 FAA 获得 Air Space Intelligence 10% 股权；贵金属创历史最差年度表现。A股今日将面临外部科技股调整压力，但太空算力、开源AI生态与半导体供应链结构性机遇凸显。",
+    "core_conclusion": "今日A股迎来跨年红盘震荡回升，上证指数收报3610.97点，创业板与科创50领涨。海外市场方面，10年期美债收益率高企至5.2%，比特币2026年线遭遇历史首度连续两年收跌，滑落至4.93万美元且总市值跌破万亿美元。核心KOL爆料OpenAI跨年夜向GitHub开源55篇内部数学物理手稿，挑战世纪难题；同时韩国12月存储芯片出口大增，AI需求与全球地缘摩擦交织，市场主线聚焦高景气AI算力、存储芯片与信创板块。",
     "signals": [
       {
-        "event_summary": "FCC批准Starcloud部署多达8.8万颗卫星建轨道数据中心",
-        "event_details": "据X平台核心KOL @KZG6886 爆料，美国FCC刚正式批准英伟达支持的Starcloud部署最多8.8万颗卫星建轨道数据中心。继SpaceX获批100万颗AI计算卫星后，这成为第二家获批的太空算力企业，尽管太空散热和太阳能板难题尚未彻底解开，但政策牌照已率先落地。",
+        "event_summary": "OpenAI跨年夜向GitHub开源55篇内部模型数学物理手稿",
+        "event_details": "核心KOL @KZG6886 爆料称，OpenAI在跨年夜向GitHub一次性公开了55篇由内部AI模型撰写的数学物理研究手稿，重点攻克纳维-斯托克斯方程、大黎曼猜想和宇宙监督猜想等世纪难题，宣称纯引力波可在真空撞出裸奇点。部分手稿附带Lean验证代码，但OpenAI同时注明这仅为未经同行评审的原始研究数据。",
         "sentiment": "🔴 利好",
-        "impact_level": "A",
-        "transmission_logic": "该事件标志着全球AI算力基础设施向“太空轨道”延伸的商业化步伐超预期。短期内利好美股英伟达及商业航天板块，对A股市场的卫星互联网、商业航天制造、空间散热以及低轨星座通信等相关细分赛道形成强烈的产业情绪催化和估值拔高逻辑。",
+        "impact_level": "S",
+        "transmission_logic": "该事件标志着大模型从通用对话正式加速向基础科学前沿与硬核AI Agent科研无人区渗透。短期将极大提振市场对AI技术边界突破的风险偏好，中长期将重塑科研范式，推动算力需求向更复杂的超算推理、大模型科学计算及高级验证软件倾斜，直接利好全球及A股的高性能算力、AI服务器、科学计算软件及相关半导体硬件。",
         "affected_sectors": {
           "us": [
             "AI算力",
-            "商业航天",
+            "软件服务",
             "半导体"
           ],
           "a_share": [
-            "卫星互联网",
-            "商业航天",
-            "军工电子"
+            "算力硬件",
+            "AI应用",
+            "信创与科研软件"
           ]
         },
         "source_name": "X @KZG6886",
-        "source_url": "https://x.com/KZG6886/status/2138730260162376024"
+        "source_url": "https://x.com/KZG6886/status/2138883997442924585"
       },
       {
-        "event_summary": "xAI发布开源528亿激活参数预训练基座River-1-Base",
-        "event_details": "据X平台核心KOL @KZG6886 爆料，xAI联合创始人Igor Babuschkin旗下的River AI正式推出River-1-Base，具备528亿激活参数，支持百万token上下文，且权重直接开源。本次发布的是纯预训练基座模型，未进行对话微调，旨在赋能开发者进行私有模型深度训练。",
+        "event_summary": "比特币2026年线连续两年收跌，总市值跌破万亿美元",
+        "event_details": "据核心KOL @KZG6886 披露及行情显示，比特币2026年线在跨年之际正式收官，创下历史上头一回连续两年收跌的纪录，现价进一步滑落至4.93万美元，整体总市值也跌破1万亿美元关口，显示全球高风险加密资产在持续偏紧的宏观流动性下遭遇重挫。",
+        "sentiment": "🟢 利空",
+        "impact_level": "A",
+        "transmission_logic": "比特币总市值跌破万亿美元且连续两年年线收跌，清晰映射出全球边际流动性收紧（10年期美债收益率高企在5.2%）对高风险投机资产的持续挤压。短期将压制全球加密货币及区块链板块情绪，对A股风险偏好敏感的泛科技题材和高估值成长股形成心理层面的分化扰动。",
+        "affected_sectors": {
+          "us": [
+            "加密货币",
+            "区块链概念股",
+            "科技成长"
+          ],
+          "a_share": [
+            "数字货币",
+            "元宇宙",
+            "高估值概念"
+          ]
+        },
+        "source_name": "X @KZG6886",
+        "source_url": "https://x.com/KZG6886/status/2138886278091620352"
+      },
+      {
+        "event_summary": "韩国12月存储芯片出口狂飙324%，AI需求持续火爆",
+        "event_details": "最新行业数据显示，韩国12月存储芯片出口额同比飙升324%，在“周期见顶”的市场杂音中再度交出爆发式增长答卷。强劲的数据主要受到全球AI数据中心持续加码高带宽内存（HBM）及企业级固态硬盘（SSD）强劲需求的强力驱动。",
         "sentiment": "🔴 利好",
         "impact_level": "A",
-        "transmission_logic": "xAI等海外巨头持续加码开源大模型底座，大幅降低了全球垂直行业与企业级私有化大模型的训练成本。对A股而言，将持续刺激AI应用软件、算力租赁、国产大模型微调以及数据要素等板块的商业化落地预期，利好大模型赋能的科技成长股。",
+        "transmission_logic": "韩国存储出口狂飙直接证伪了市场对AI存储芯片周期见顶的过度担忧，印证AI基础设施建设的景气度依然处于高位。短期将强力修复全球半导体板块估值，对A股存储芯片、DRAM/NAND产业链、封测及相关设备材料形成显著的业绩兑现预期利好。",
         "affected_sectors": {
           "us": [
-            "AI软件",
-            "云服务",
-            "大模型"
-          ],
-          "a_share": [
-            "人工智能",
-            "软件开发",
-            "算力租赁"
-          ]
-        },
-        "source_name": "X @KZG6886",
-        "source_url": "https://x.com/KZG6886/status/2138712731448652252"
-      },
-      {
-        "event_summary": "美光科技遭遇九连跌创2015年来最长纪录，较6月高点跌超42%",
-        "event_details": "美光科技盘中持续走低，录得自2015年以来的最长九连跌纪录。尽管全年算总账涨幅仍超一倍且2027年HBM产能已全部售罄，但自6月高点算起跌幅已超42%。与此同时，美股存储板块在获利盘回吐与合规审查担忧下集体回调。",
-        "sentiment": "🟢 利空",
-        "impact_level": "S",
-        "transmission_logic": "美光作为全球存储芯片风向标出现持续深度回调，将直接对A股存储芯片（DRAM/NAND、HBM概念链）及半导体板块产生短期情绪压制。资金可能因海外高位科技股的波动而流出高估值周期成长股，但中长期看国内存储国产替代逻辑依然具有韧性。",
-        "affected_sectors": {
-          "us": [
-            "存储芯片",
-            "半导体"
-          ],
-          "a_share": [
-            "存储芯片",
+            "美光科技",
             "半导体设备",
-            "消费电子"
-          ]
-        },
-        "source_name": "X @KZG6886",
-        "source_url": "https://x.com/KZG6886/status/2138713026773782937"
-      },
-      {
-        "event_summary": "美国联邦航空管理局获取AI空管商Air Space Intelligence股权",
-        "event_details": "据X平台核心KOL @KZG6886 与CNBC报道，美国联邦航空管理局（FAA）正式与AI空管承包商Air Space Intelligence签下协议，拿到该公司最高10%的认股权证。该公司当前估值已达30亿美元，未来行权收益将上缴美国财政部或投回国家空域系统。",
-        "sentiment": "🟡 中性分化",
-        "impact_level": "B",
-        "transmission_logic": "美国政府通过‘订单绑定股权’的创新模式深度介入前沿AI基础设施建设，开创了公共部门利用股权分享AI红利的先例。这体现了美国对关键AI民用与空管基础设施的控制力加强，短期对美股相关AI垂直软件企业估值体系有结构性影响，对A股低空经济及民航信息化建设有借鉴意义。",
-        "affected_sectors": {
-          "us": [
-            "AI应用",
-            "航空航天",
-            "政府IT"
+            "存储芯片"
           ],
           "a_share": [
-            "低空经济",
-            "民航信息化",
-            "人工智能"
+            "存储芯片",
+            "半导体封测",
+            "半导体材料"
           ]
         },
-        "source_name": "X @KZG6886",
-        "source_url": "https://x.com/KZG6886/status/2138730543105880366"
+        "source_name": "Google News · 中文宏观与半导体热词",
+        "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9HSUtiUm5kU3dMVHhfWGtuNkNYVExKRDMycWJ4dTBZOC1Mb1pLYUc3UFgzeUU5Snd2YTFMcjZzQkI1RVBzSm1pcFVOSEtaWDhHSGVrTG45WkZXS1J4cl9EZFF3?oc=5"
+      },
+      {
+        "event_summary": "白宫对加拿大加征35%汽车关税以维护国家安全",
+        "event_details": "白宫官方宣布，鉴于加拿大近期采取了损害美国国家安全的行动，美国决定将针对加拿大进口汽车的关税大幅提高至35%，此举进一步升级了北美双边贸易摩擦与供应链保护主义。",
+        "sentiment": "🟢 利空",
+        "impact_level": "A",
+        "transmission_logic": "美国再度挥舞关税大棒并针对传统汽车供应链施压，加剧了全球地缘政治与贸易保护主义紧张情绪。短期将对全球汽车制造及跨境零部件供应链造成成本冲击和情绪扰动，但对于国内汽车出海及自主可控的新能源汽车产业链而言，有望在北美供应链重塑中获得更多替代机遇。",
+        "affected_sectors": {
+          "us": [
+            "传统汽车",
+            "汽车零部件",
+            "跨国物流"
+          ],
+          "a_share": [
+            "汽车整车",
+            "新能源汽车",
+            "汽车零部件出海"
+          ]
+        },
+        "source_name": "CNBC Top News",
+        "source_url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html"
       }
     ],
-    "strategy_outlook": "今日A股开盘面临隔夜美股科技股走弱及费城半导体指数下跌的外部情绪传导，半导体与存储产业链或有惯性震荡。操作上，建议密切关注海外KOL提及的太空算力、商业航天、开源AI生态等前沿科技方向的映射机会，同时警惕高位半导体股的短期回调风险。建议配置偏向自主可控、低空经济及具抗跌属性的内需主线。"
+    "strategy_outlook": "次日A股策略方面，指数在跨年首日呈现“主板温和放量、双创科技领涨”的良好格局，交投情绪保持活跃。操作上建议保持多头思维，重点聚焦两大主线：一是受益于海外AI前沿突破与韩国存储出口爆火的AI算力、HBM存储及半导体产业链；二是国内大基建与信创等内需发力方向。需密切跟踪美债收益率及汇率波动对A股核心资产的扰动，防范高位震荡风险。"
   },
   "us_market": [
     {
@@ -153,8 +154,8 @@
     {
       "symbol": "BTC-USD",
       "name": "比特币 (风险偏好锚)",
-      "price": 49511.67,
-      "change_pct": -0.85
+      "price": 49427.96,
+      "change_pct": 0.21
     },
     {
       "symbol": "^TNX",
@@ -165,12 +166,48 @@
     {
       "symbol": "DX-Y.NYB",
       "name": "美元指数 (DXY)",
-      "price": 107.45,
-      "change_pct": 0.42
+      "price": 107.44,
+      "change_pct": 0.41
     }
   ],
   "ashare_market": {
-    "indices": [],
+    "indices": [
+      {
+        "code": "000001",
+        "name": "上证指数",
+        "price": 3610.97,
+        "change_pct": 0.76,
+        "amount_yi": 6041.2
+      },
+      {
+        "code": "399001",
+        "name": "深证成指",
+        "price": 10497.77,
+        "change_pct": 1.68,
+        "amount_yi": 7052.6
+      },
+      {
+        "code": "399006",
+        "name": "创业板指",
+        "price": 2227.2,
+        "change_pct": 1.45,
+        "amount_yi": 3102.3
+      },
+      {
+        "code": "000688",
+        "name": "科创50",
+        "price": 1238.45,
+        "change_pct": 1.69,
+        "amount_yi": 705.3
+      },
+      {
+        "code": "000300",
+        "name": "沪深300",
+        "price": 3985.8,
+        "change_pct": 0.89,
+        "amount_yi": 3847.9
+      }
+    ],
     "top_sectors": [],
     "bottom_sectors": []
   }
