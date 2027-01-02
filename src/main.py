@@ -57,7 +57,11 @@ def run_pipeline(mode: str, dry_run: bool = False, skip_push: bool = False) -> N
     logger.info("Starting Macro Stock Intelligence pipeline: mode=%s dry_run=%s", mode, dry_run)
 
     us_market = fetch_us_market_snapshot()
-    ashare_market = fetch_ashare_snapshot() if mode in {"afternoon_ashare", "intraday_alert"} else {"indices": [], "top_sectors": [], "bottom_sectors": []}
+    ashare_market = (
+        fetch_ashare_snapshot()
+        if mode in {"afternoon_ashare", "intraday_alert", "weekly_outlook"}
+        else {"indices": [], "top_sectors": [], "bottom_sectors": []}
+    )
     news_items = collect_all_news()
 
     seen_ids: set[str] = set()
@@ -95,10 +99,10 @@ def run_pipeline(mode: str, dry_run: bool = False, skip_push: bool = False) -> N
         news_count=len(news_items),
     )
 
-    # Save WeChat OA HTML for afternoon review (or morning report)
-    if mode in {"afternoon_ashare", "morning_us"}:
+    # Save WeChat OA HTML for afternoon review, morning report, or weekly outlook
+    if mode in {"afternoon_ashare", "morning_us", "weekly_outlook"}:
         save_oa_html_locally(title, oa_html, timestamp_tag)
-        if mode == "afternoon_ashare" and not skip_push and not dry_run:
+        if mode in {"afternoon_ashare", "weekly_outlook"} and not skip_push and not dry_run:
             try:
                 push_to_oa_draft(
                     title=title,
@@ -133,7 +137,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Macro Stock Intelligence System")
     parser.add_argument(
         "--mode",
-        choices=["morning_us", "afternoon_ashare", "premarket_us", "intraday_alert"],
+        choices=["morning_us", "afternoon_ashare", "premarket_us", "intraday_alert", "weekly_outlook"],
         required=True,
         help="Pipeline execution mode",
     )
