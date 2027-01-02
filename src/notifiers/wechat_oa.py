@@ -14,6 +14,20 @@ logger = logging.getLogger(__name__)
 
 COVER_CACHE_FILE = STATE_DIR / "oa_thumb_media_id.txt"
 DEFAULT_COVER_PATH = BASE_DIR / "docs" / "assets" / "avatar.jpg"
+MODE_COVERS: dict[str, tuple[Path, Path]] = {
+    "morning_us": (
+        BASE_DIR / "assets" / "cover_morning.jpg",
+        STATE_DIR / "oa_thumb_media_id_morning.txt",
+    ),
+    "premarket_us": (
+        BASE_DIR / "assets" / "cover_morning.jpg",
+        STATE_DIR / "oa_thumb_media_id_morning.txt",
+    ),
+    "afternoon_ashare": (
+        BASE_DIR / "assets" / "cover_evening.jpg",
+        STATE_DIR / "oa_thumb_media_id_evening.txt",
+    ),
+}
 
 
 def _make_session(direct_no_proxy: bool = False) -> requests.Session:
@@ -72,14 +86,19 @@ def ensure_cover_media_id(
     access_token: str,
     cover_path: Path = DEFAULT_COVER_PATH,
     direct_no_proxy: bool = False,
+    mode: str = "",
 ) -> str:
-    """Return configured/cached thumb_media_id, or auto-upload avatar.jpg as permanent cover."""
+    """Return configured/cached thumb_media_id, or auto-upload mode/default cover as permanent cover."""
     settings = get_settings()
     if settings.wechat_oa_thumb_media_id:
         return settings.wechat_oa_thumb_media_id
 
-    if COVER_CACHE_FILE.exists():
-        cached = COVER_CACHE_FILE.read_text(encoding="utf-8").strip()
+    cache_file = COVER_CACHE_FILE
+    if mode in MODE_COVERS and MODE_COVERS[mode][0].exists():
+        cover_path, cache_file = MODE_COVERS[mode]
+
+    if cache_file.exists():
+        cached = cache_file.read_text(encoding="utf-8").strip()
         if cached:
             return cached
 
@@ -101,8 +120,8 @@ def ensure_cover_media_id(
         raise RuntimeError(f"自动上传公众号封面图失败: {data}")
 
     STATE_DIR.mkdir(parents=True, exist_ok=True)
-    COVER_CACHE_FILE.write_text(media_id, encoding="utf-8")
-    logger.info("Uploaded cover image to WeChat OA material library: media_id=%s", media_id)
+    cache_file.write_text(media_id, encoding="utf-8")
+    logger.info("Uploaded cover image (%s) to WeChat OA material library: media_id=%s", cover_path.name, media_id)
     return media_id
 
 
@@ -123,6 +142,7 @@ def push_to_oa_draft(
     html_content: str,
     direct_no_proxy: bool = False,
     auto_upload_cover: bool = False,
+    mode: str = "",
 ) -> str | bool:
     """Push article to WeChat Official Account Draft Box."""
     settings = get_settings()
@@ -133,9 +153,14 @@ def push_to_oa_draft(
     base_api, access_token = get_oa_access_token(direct_no_proxy=direct_no_proxy)
 
     if auto_upload_cover:
-        thumb_media_id = ensure_cover_media_id(base_api, access_token, direct_no_proxy=direct_no_proxy)
+        thumb_media_id = ensure_cover_media_id(
+            base_api, access_token, direct_no_proxy=direct_no_proxy, mode=mode
+        )
     else:
         thumb_media_id = settings.wechat_oa_thumb_media_id
+        cache_file = MODE_COVERS[mode][1] if mode in MODE_COVERS else COVER_CACHE_FILE
+        if not thumb_media_id and cache_file.exists():
+            thumb_media_id = cache_file.read_text(encoding="utf-8").strip()
         if not thumb_media_id and COVER_CACHE_FILE.exists():
             thumb_media_id = COVER_CACHE_FILE.read_text(encoding="utf-8").strip()
         if not thumb_media_id:

@@ -160,17 +160,16 @@ def format_wechat_oa_html(
         for i in ashare_market.get("indices", [])
     )
 
-    dashboard_btn = (
-        f"""
-        <div style="text-align:center;margin:18px 0 6px 0;">
-          <a href="{html.escape(settings.dashboard_url)}" style="display:inline-block;padding:10px 22px;background:#4f46e5;color:#ffffff;font-size:14px;font-weight:600;border-radius:8px;text-decoration:none;">
-            🗼 打开「晨昏守灯人」交互式情报看板 ↗
-          </a>
-        </div>
-        """
-        if settings.dashboard_url
-        else ""
-    )
+    follow_card = """
+      <section style="margin:16px 0 6px 0;padding:14px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;text-align:left;">
+        <p style="margin:0 0 6px 0;font-size:14px;font-weight:700;color:#0f172a;">⭐ 设为星标，不错过每日晨昏情报</p>
+        <p style="margin:0;font-size:12.5px;line-height:1.7;color:#475569;">
+          ☀️ <strong>07:00 晨观</strong>（周二至周六）：美股收盘 + 海外硬科技一手信号 + A股开盘映射<br/>
+          🌙 <strong>18:00 昏复</strong>（周一至周五）：A股资金主线 + 跨市场宏观情报速递<br/>
+          💬 觉得有启发，欢迎<strong>点赞 / 转发</strong>给一起看盘的朋友。
+        </p>
+      </section>
+    """
 
     return f"""
     <section style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;max-width:680px;margin:0 auto;padding:12px;color:#0f172a;background:#ffffff;">
@@ -193,7 +192,7 @@ def format_wechat_oa_html(
         <p style="margin:0 0 6px 0;font-size:15px;font-weight:700;color:#92400e;">🎯 策略与风控提示</p>
         <p style="margin:0;font-size:14px;line-height:1.7;color:#78350f;">{outlook}</p>
       </section>
-      {dashboard_btn}
+      {follow_card}
       <p style="font-size:11px;color:#94a3b8;margin-top:16px;text-align:center;">晨昏守灯人 · 晨观大洋风云，昏复今日主线｜以上内容由 AI 结合全球公开数据与核心一手动态自动生成，仅供投研参考。</p>
     </section>
     """.strip()

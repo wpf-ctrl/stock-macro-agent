@@ -113,6 +113,7 @@ def main() -> None:
             html_content=html_content,
             direct_no_proxy=True,
             auto_upload_cover=True,
+            mode=str(record.get("mode", "")).strip(),
         )
         if report_id:
             STATE_DIR.mkdir(parents=True, exist_ok=True)

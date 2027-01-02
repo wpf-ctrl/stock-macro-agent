@@ -104,6 +104,7 @@ def run_pipeline(mode: str, dry_run: bool = False, skip_push: bool = False) -> N
                     title=title,
                     digest=analysis.get("core_conclusion", "")[:100],
                     html_content=oa_html,
+                    mode=mode,
                 )
             except Exception as exc:
                 logger.error("WeChat OA draft push failed: %s", exc)
