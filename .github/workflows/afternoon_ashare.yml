@@ -1,4 +1,4 @@
-name: A-Share Daily Review (18:00 BJT)
+name: Evening Macro Report (18:00 BJT)
 
 on:
   # Triggered on time via external cron-job / Cloudflare Worker (17:59 BJT Mon-Fri)
