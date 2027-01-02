@@ -93,7 +93,7 @@ def format_wechat_oa_html(
     """Format rich inline-styled HTML suitable for PushPlus (WeChat HTML) & WeChat OA Draft Box."""
     settings = get_settings()
     now_str = datetime.now(BJT).strftime("%Y-%m-%d %H:%M")
-    title = html.escape(analysis.get("report_title", "每日宏观与产业复盘").replace("`", ""))
+    title = html.escape(analysis.get("report_title", "每日宏观与产业研报").replace("`", ""))
     temp = html.escape(analysis.get("market_temperature", "震荡分化"))
     conclusion = html.escape(analysis.get("core_conclusion", "").replace("`", ""))
     outlook = html.escape(analysis.get("strategy_outlook", "").replace("`", ""))

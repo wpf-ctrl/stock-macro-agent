@@ -99,7 +99,7 @@ def main() -> None:
     us_market = record.get("us_market", [])
     ashare_market = record.get("ashare_market", {})
 
-    title = analysis.get("report_title", "晨昏守灯人 · 宏观与产业复盘")
+    title = analysis.get("report_title", "晨昏守灯人 · 宏观与产业研报")
     digest = analysis.get("core_conclusion", "")[:110]
     html_content = format_wechat_oa_html(analysis, us_market, ashare_market)
 
